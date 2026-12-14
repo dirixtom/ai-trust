@@ -98,7 +98,8 @@ test("a copy outside the package finds the guard in .agents/hooks from a subfold
   const dir = project();
   mkdirSync(join(dir, ".agents", "hooks"), { recursive: true });
   copyFileSync(join(ROOT, "hooks", "guard_one_way_doors.py"), join(dir, ".agents", "hooks", "guard_one_way_doors.py"));
-  const copy = join(dir, ".pi", "extensions", "ai-trust.js");
+  // .mjs, since Node 18 loads a .js file with no package.json above it as CommonJS. Pi loads either through jiti.
+  const copy = join(dir, ".pi", "extensions", "ai-trust.mjs");
   mkdirSync(dirname(copy), { recursive: true });
   copyFileSync(EXTENSION, copy);
   const sub = join(dir, "infra", "prod");
@@ -108,7 +109,7 @@ test("a copy outside the package finds the guard in .agents/hooks from a subfold
 
 test("with no guard file every tool passes", async () => {
   const dir = project();
-  const copy = join(mkdtempSync(join(tmpdir(), "ai-trust-ext-")), "ai-trust.js");
+  const copy = join(mkdtempSync(join(tmpdir(), "ai-trust-ext-")), "ai-trust.mjs");
   copyFileSync(EXTENSION, copy);
   assert.equal((await call(dir, "bash", { command: "tofu destroy" }, { file: copy })).result, undefined);
 });
