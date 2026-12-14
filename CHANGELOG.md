@@ -2,6 +2,12 @@
 
 All notable changes to ai-trust are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-14
+
+### Added
+
+- README section "Where it fits": a light and dark diagram of where each skill and the guard act, in a session and in automated runs.
+
 ## [1.0.0] - 2026-12-14
 
 ### Added
@@ -17,4 +23,5 @@ All notable changes to ai-trust are recorded here. The format follows [Keep a Ch
 - Repo lint: skill frontmatter, description length, em-dashes and outside stack names.
 - Docs for concepts, one-way doors, hosts, stacks, the installer and evals, and the MIT license.
 
+[1.0.1]: https://github.com/dirixtom/ai-trust/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/dirixtom/ai-trust/releases/tag/v1.0.0
