@@ -1,5 +1,5 @@
 // Installer: host and stack detection, the install plan per host, flags and failures.
-// Run with `node --test`. Node 18+, no dependencies. Hosts are fake scripts on a fixture PATH.
+// Run with `node --test`. Node 22+, no dependencies. Hosts are fake scripts on a fixture PATH.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -449,7 +449,7 @@ test("package.json runs the installer through npx and ships what later modes cop
   assert.equal(pkg.private, true);
   assert.equal(pkg.type, "module");
   assert.deepEqual(pkg.bin, { "ai-trust": "cli/ai-trust.mjs" });
-  assert.equal(pkg.engines.node, ">=18");
+  assert.equal(pkg.engines.node, ">=22");
   assert.equal(pkg.scripts.test, "node --test");
   assert.equal(pkg.dependencies, undefined);
   assert.equal(pkg.devDependencies, undefined);

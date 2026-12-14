@@ -1,5 +1,5 @@
 // Installer claude-apps mode: one ZIP per skill for upload to the Claude apps.
-// Run with `node --test`. Node 18+, no dependencies. ZIPs are read back with python3's zipfile and, when present, unzip.
+// Run with `node --test`. Node 22+, no dependencies. ZIPs are read back with python3's zipfile and, when present, unzip.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";

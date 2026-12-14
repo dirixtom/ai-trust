@@ -1,6 +1,6 @@
 {
   "name": "ai-trust-agent-skills",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "ai-trust rules for Addy Osmani's agent-skills: proof from tasks/todo.md, the fresh verifier after /review, and new checks recorded in CONSTRAINTS.md.",
   "author": {
     "name": "Tom Dirix"

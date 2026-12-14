@@ -1,6 +1,6 @@
 # Contributing
 
-No build, no dependencies. Python 3.9 and Node 18+, standard library only.
+No build, no dependencies. Python 3.9 and Node 22+, standard library only.
 
 ## Issues
 

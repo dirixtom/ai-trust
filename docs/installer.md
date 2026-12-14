@@ -1,6 +1,6 @@
 # Installer
 
-`cli/ai-trust.mjs` is one Node script with no dependencies, for Node 18 or later. Run it from GitHub without installing it:
+`cli/ai-trust.mjs` is one Node script with no dependencies, for Node 22 or later. Run it from GitHub without installing it:
 
 ```bash
 npx github:dirixtom/ai-trust [mode] [options]

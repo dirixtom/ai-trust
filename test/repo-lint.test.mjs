@@ -1,5 +1,5 @@
 // Repo lint: skill frontmatter, description length, em-dashes, outside stack names.
-// Run with `node --test test/`. Node 18+, no dependencies.
+// Run with `node --test test/`. Node 22+, no dependencies.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";

@@ -1,5 +1,5 @@
 // Stack add-ons: catalogue, plugin folders, starter door registers, versions, marketplace.
-// Run with `node --test`. Node 18+, no dependencies.
+// Run with `node --test`. Node 22+, no dependencies.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
