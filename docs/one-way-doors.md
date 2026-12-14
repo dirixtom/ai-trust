@@ -30,6 +30,48 @@ When several doors match one call, a `deny` wins over an `ask`. A denied call te
 
 Register every tool that sends, deletes, pays, publishes, activates or overwrites production. Leave drafts, clones and plans open. In runs with nobody watching, set every door to `deny`, because an `ask` there has nobody to answer it. A credential that cannot take the action at all is a stronger block than any door.
 
+## More examples
+
+Doors from real projects. Copy the ones that match the tools you use.
+
+```json
+{
+  "doors": [
+    { "name": "Force-push", "tool": "Bash",
+      "match": "\\bgit\\s+push\\b[^;&|]*\\s(--force|--force-with-lease|-f)\\b", "action": "deny",
+      "instead": "Push to a new branch and open a pull request." },
+    { "name": "Publish a package", "tool": "Bash",
+      "match": "\\b(npm|pnpm)\\s+publish\\b(?![^;&|]*--dry-run)", "action": "deny",
+      "instead": "Run npm publish --dry-run and show the file list." },
+    { "name": "Drop or wipe data", "tool": "Bash",
+      "match": "(?i)\\b(drop\\s+(table|database|schema)|truncate\\s+table)\\b", "action": "deny",
+      "instead": "Write the SQL to a migration file and show it to me." },
+    { "name": "Delete cluster resources", "tool": "Bash",
+      "match": "\\bkubectl\\s+(?![^;&|]*--dry-run)[^;&|]*\\b(delete|drain|scale)\\b", "action": "ask",
+      "instead": "Run the same command with --dry-run=server and show the output." },
+    { "name": "Wipe a bucket", "tool": "Bash",
+      "match": "\\baws\\s+s3\\s+(?![^;&|]*--dryrun)(rm\\b[^;&|]*--recursive|sync\\b[^;&|]*--delete)\\b", "action": "deny",
+      "instead": "Add --dryrun and show what would be removed." },
+    { "name": "Move money", "tool": "mcp__.*stripe.*__create_(refund|payout|payment_intent|invoice)",
+      "instead": "List the amount, customer and reason, and let me run it." },
+    { "name": "Bulk CRM write", "tool": "mcp__.*__salesforce_(update|create)_bulk",
+      "action": "ask" }
+  ]
+}
+```
+
+| Door | Fires on | Passes |
+|---|---|---|
+| Force-push | `git push --force origin main`, `git push -f` | `git push origin feat/x` |
+| Publish a package | `npm publish`, `pnpm publish --access public` | `npm publish --dry-run` |
+| Drop or wipe data | `psql -c 'DROP TABLE users'`, `truncate table events` | `select * from drop_log` |
+| Delete cluster resources | `kubectl delete pod api-0`, `kubectl scale deploy/api --replicas=0` | `kubectl get pods`, `kubectl delete pod api-0 --dry-run=server` |
+| Wipe a bucket | `aws s3 rm s3://b --recursive`, `aws s3 sync . s3://b --delete` | the same with `--dryrun`, `aws s3 ls` |
+| Move money | `mcp__stripe__create_refund` | `mcp__stripe__list_charges` |
+| Bulk CRM write | `mcp__fabric__salesforce_update_bulk` | `mcp__fabric__salesforce_update` |
+
+A negative lookahead such as `(?![^;&|]*--dry-run)` keeps the dry-run sibling open. `[^;&|]*` stops the match at the next command in a chain, so `npm publish --dry-run && npm publish` still fires. `(?i)` makes SQL keywords match in any case.
+
 ## Locations and lookup
 
 The guard reads every `one-way-doors.json` it finds in these folders and combines their doors:

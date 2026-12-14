@@ -2,6 +2,12 @@
 
 All notable changes to ai-trust are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.3] - 2026-12-14
+
+### Added
+
+- More register examples in `docs/one-way-doors.md`: force-push, package publish, dropping tables, `kubectl` deletes, bucket wipes, Stripe payments and bulk Salesforce writes, each with what fires and what passes.
+
 ## [1.3.2] - 2026-12-14
 
 ### Changed
