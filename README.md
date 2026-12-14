@@ -106,4 +106,4 @@ If the installer finds one of these stacks, it adds the matching add-on. You don
 - [Evals](docs/evals.md)
 - [Changelog](CHANGELOG.md)
 
-Run the checks in [CLAUDE.md](CLAUDE.md#checking-a-change) before opening a pull request. MIT licensed.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the layout and the checks to run before a pull request. MIT licensed.

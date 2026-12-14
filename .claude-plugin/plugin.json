@@ -1,6 +1,6 @@
 {
   "name": "ai-trust",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Verification skills and a one-way-door guard: proof of done, feature maps, fresh verifiers, corrections turned into checks.",
   "author": {
     "name": "Tom Dirix"
