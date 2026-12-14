@@ -62,7 +62,7 @@ A deterministic test of a [correction](#correction): a type, lint rule, test, ho
 
 ### Comment
 
-Prose in code for the next reader. It goes stale, people skip it, and nothing enforces it. A comment that explains a workaround lets the next agent copy the workaround as the pattern. The agent writes none: it says the point in a name, a type or a test, fixes the cause a comment would excuse, or turns a warning into a [check](#check). It keeps only links to an outside spec or bug, license headers and directives the tooling reads. Skill: `no-comments`.
+Prose in code for the next reader. It goes stale, people skip it, and nothing enforces it. A comment that explains a workaround lets the next agent copy the workaround as the pattern. The agent writes none: it says the point in a name, a type or a test, fixes the cause a comment would excuse, or turns a warning into a [check](#check). It keeps only links to an outside spec or bug, license headers and directives the tooling reads. Skill: `code-not-comments`.
 
 ## Packaging
 
@@ -83,7 +83,7 @@ A plugin `ai-trust-<id>` for one [stack](#stack). It holds one skill that places
 | Stage | What runs |
 |---|---|
 | Planning | Nothing from ai-trust |
-| Changing what ships | `proof-of-done` lists proof first and reports against it. `feature-map` when the app has no map, or a feature changes. `no-comments` on each comment the change would add |
+| Changing what ships | `proof-of-done` lists proof first and reports against it. `feature-map` when the app has no map, or a feature changes. `code-not-comments` on each comment the change would add |
 | Finishing a unit of shipped work | `fresh-verifier`, once, after review |
 | Any session | The guard, when a register exists. `correction-to-check` on a repeated correction |
 

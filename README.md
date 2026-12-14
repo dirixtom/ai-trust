@@ -13,7 +13,7 @@ The skills are plain `SKILL.md` folders, so any agent that reads Agent Skills ca
 | `fresh-verifier` | A subagent that did not build the work uses it and tries to break it, on a different model when the host allows |
 | `one-way-doors` | Sets up the register of actions the hook blocks or holds for approval |
 | `correction-to-check` | Turns a repeated correction into a lint rule, test or hook, seen failing first |
-| `no-comments` | Says it in code instead of a comment, and fixes the cause a comment would excuse |
+| `code-not-comments` | Says it in code instead of a comment, and fixes the cause a comment would excuse |
 
 The skills stay out of the way while you plan and only kick in once work changes what ships. [docs/concepts.md](docs/concepts.md) defines the terms.
 
