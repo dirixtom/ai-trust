@@ -2,6 +2,12 @@
 
 All notable changes to ai-trust are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.4] - 2026-12-14
+
+### Removed
+
+- The `authors` CI job and `.github/check-authors.sh`. The maintainer's environment now sets the commit author instead.
+
 ## [1.1.3] - 2026-12-14
 
 ### Added
