@@ -115,4 +115,4 @@ If the installer finds one of these stacks, it adds the matching add-on. You don
 - [Evals](docs/evals.md)
 - [Changelog](CHANGELOG.md)
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the layout and the checks to run before a pull request. MIT licensed.
+See [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request. MIT licensed.
