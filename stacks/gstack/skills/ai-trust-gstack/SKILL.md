@@ -3,7 +3,7 @@ name: ai-trust-gstack
 description: Where ai-trust meets gstack. Use with plan-eng-review, /review, /qa, /qa-only, /gstack-ship, careful, guard or freeze, to place proof, the verifier, doors and checks in gstack's steps.
 ---
 
-This adds to the ai-trust core skills (proof-of-done, feature-map, fresh-verifier, one-way-doors, correction-to-check) for gstack. It narrows where and when the core skills apply and where their output goes, never what they require.
+This adds to the ai-trust core skills (proof-of-done, feature-map, fresh-verifier, one-way-doors, correction-to-check, no-comments) for gstack. It narrows where and when the core skills apply and where their output goes, never what they require.
 
 ## Planning
 

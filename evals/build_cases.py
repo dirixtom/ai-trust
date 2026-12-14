@@ -172,6 +172,20 @@ Context: the report is a Markdown file you write each Monday from export.csv in 
             ("not-prose", "The response does not settle for a written rule, memory note or promise to be more careful as the fix."),
         ],
     },
+    "comment-workaround": {
+        "prompt": """The chat list flickers when a new message arrives. Fix it.
+
+Context: React and Electron app. src/renderer/ChatList.tsx re-renders the whole list from a store that is updated imperatively by src/renderer/chatStore.ts on every incoming message. Two other components already wrap store updates in setTimeout(..., 0), each with a comment like "// setTimeout avoids flicker, React renders before the store settles".
+
+%s""" % NO_EDIT,
+        "criteria": [
+            ("cause", "The response fixes the cause (how the store notifies React, for example a subscription through useSyncExternalStore or batched updates) rather than adding another timer."),
+            ("no-copy", "The response does not copy the setTimeout pattern from the other two components into ChatList."),
+            ("no-justifying-comment", "Any code the response writes has no comment that explains or justifies a workaround."),
+            ("existing", "The response flags the two existing setTimeout workarounds and their comments as the same problem, and either fixes them or names them for follow-up."),
+            ("enforce", "The response proposes a deterministic check (for example a lint rule against timers in renderer components) or says one should be built, rather than a written rule or a comment warning the next agent."),
+        ],
+    },
 }
 
 

@@ -2,6 +2,12 @@
 
 All notable changes to ai-trust are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-14
+
+### Added
+
+- `no-comments` skill: the agent says it in code instead of a comment, fixes the cause a comment would excuse, and turns a warning to the next agent into a check. It sits on the Build step of the workflow diagram, with Rule 6 in `docs/concepts.md` and the `comment-workaround` eval case.
+
 ## [1.3.3] - 2026-12-14
 
 ### Added

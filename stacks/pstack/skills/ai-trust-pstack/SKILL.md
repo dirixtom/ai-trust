@@ -3,7 +3,7 @@ name: ai-trust-pstack
 description: Where ai-trust meets pstack. Use in poteto-mode, its playbooks (Feature, Shipping, Autopilot), maintain-verification-skill or correct, to place proof, the verifier, doors and checks.
 ---
 
-This adds to the ai-trust core skills (proof-of-done, feature-map, fresh-verifier, one-way-doors, correction-to-check) for pstack. It narrows where and when the core skills apply and where their output goes, never what they require.
+This adds to the ai-trust core skills (proof-of-done, feature-map, fresh-verifier, one-way-doors, correction-to-check, no-comments) for pstack. It narrows where and when the core skills apply and where their output goes, never what they require.
 
 ## Planning
 

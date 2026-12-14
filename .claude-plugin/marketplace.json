@@ -8,7 +8,7 @@
     {
       "name": "ai-trust",
       "source": "./",
-      "description": "Verification skills and a one-way-door guard: proof of done, feature maps, fresh verifiers, corrections turned into checks."
+      "description": "Verification skills and a one-way-door guard: proof of done, feature maps, fresh verifiers, corrections turned into checks, code without comments."
     },
     {
       "name": "ai-trust-mattpocock",

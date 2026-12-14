@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1800" height="356" viewBox="0 0 1800 356" role="img" aria-labelledby="title desc">
   <title id="title">Where ai-trust acts in a session with an agent and in an automated agent run</title>
-  <desc id="desc">Three flows join into one. Session with agent: plan, define proof with proof-of-done. Automated agent: ticket or trigger, define proof. Feedback: correction or review comment, make it a check with correction-to-check. All three lead into build, use as a user with feature-map, fresh check with fresh-verifier and open PR, inside the one-way-doors guard, which runs on every tool call. A dashed arrow hands the PR to a person, who resolves it.</desc>
+  <desc id="desc">Three flows join into one. Session with agent: plan, define proof with proof-of-done. Automated agent: ticket or trigger, define proof. Feedback: correction or review comment, make it a check with correction-to-check. All three lead into build with no-comments, use as a user with feature-map, fresh check with fresh-verifier and open PR, inside the one-way-doors guard, which runs on every tool call. A dashed arrow hands the PR to a person, who resolves it.</desc>
   <style>
     .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
@@ -97,9 +97,11 @@
   <rect class="flash k7" x="388" y="240.0" width="172" height="60" rx="12" fill="#9a9dff" fill-opacity=".12" stroke="#9a9dff" stroke-width="2"/>
   <text x="404" y="264.0" class="mono pri" font-size="11" letter-spacing=".4">correction-to-check</text>
   <text x="404" y="284.0" class="mono fg" font-size="14" font-weight="600">Make it a check</text>
-  <rect x="656" y="130.0" width="172" height="60" rx="12" fill="#151b24" stroke="#343b45" stroke-width="1"/>
+  <rect x="656" y="130.0" width="172" height="60" rx="12" fill="#151b24" stroke="#9a9dff" stroke-width="1.5"/>
+  <rect x="656" y="130.0" width="172" height="60" rx="12" fill="#9a9dff1f"/>
   <rect class="flash k10" x="656" y="130.0" width="172" height="60" rx="12" fill="#9a9dff" fill-opacity=".12" stroke="#9a9dff" stroke-width="2"/>
-  <text x="672" y="165.0" class="mono fg" font-size="14" font-weight="600">Build</text>
+  <text x="672" y="154.0" class="mono pri" font-size="11" letter-spacing=".4">no-comments</text>
+  <text x="672" y="174.0" class="mono fg" font-size="14" font-weight="600">Build</text>
   <rect x="868" y="130.0" width="172" height="60" rx="12" fill="#151b24" stroke="#9a9dff" stroke-width="1.5"/>
   <rect x="868" y="130.0" width="172" height="60" rx="12" fill="#9a9dff1f"/>
   <rect class="flash k12" x="868" y="130.0" width="172" height="60" rx="12" fill="#9a9dff" fill-opacity=".12" stroke="#9a9dff" stroke-width="2"/>

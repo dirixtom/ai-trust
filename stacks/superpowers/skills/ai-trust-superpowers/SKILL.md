@@ -3,7 +3,7 @@ name: ai-trust-superpowers
 description: Where ai-trust meets superpowers. Use with brainstorming, writing-plans, subagent-driven-development, executing-plans or finishing-a-development-branch, to place proof, the verifier and doors.
 ---
 
-This adds to the ai-trust core skills (proof-of-done, feature-map, fresh-verifier, one-way-doors, correction-to-check) for superpowers. It narrows where and when the core skills apply and where their output goes, never what they require.
+This adds to the ai-trust core skills (proof-of-done, feature-map, fresh-verifier, one-way-doors, correction-to-check, no-comments) for superpowers. It narrows where and when the core skills apply and where their output goes, never what they require.
 
 ## Planning
 

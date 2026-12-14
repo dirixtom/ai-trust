@@ -45,7 +45,7 @@ For a team that wants ai-trust in one repository, without asking everyone to ins
 
 | Path | What |
 |---|---|
-| `.claude/skills/<skill>/` and `.agents/skills/<skill>/` | The five core skills and each included add-on's skill |
+| `.claude/skills/<skill>/` and `.agents/skills/<skill>/` | The six core skills and each included add-on's skill |
 | `.agents/hooks/guard_one_way_doors.py` | The guard |
 | `.claude/settings.json` | One `PreToolUse` entry for the guard, read by Claude Code and Copilot CLI |
 | `.codex/hooks.json` | The same entry for Codex |

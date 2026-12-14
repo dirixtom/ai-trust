@@ -12,7 +12,7 @@ SPARK = 6  # spark length in px
 LANE_B = LANE_X + BW + GAP
 MAIN_X = LANE_B + BW + JOIN
 MAIN = [  # (title, skill)
-    ("Build", None),
+    ("Build", "no-comments"),
     ("Use as a user", "feature-map"),
     ("Fresh check", "fresh-verifier"),
     ("Open PR", None),
@@ -173,7 +173,7 @@ def build(theme):
     desc = (
         "Three flows join into one. Session with agent: plan, define proof with proof-of-done. "
         "Automated agent: ticket or trigger, define proof. Feedback: correction or review comment, "
-        "make it a check with correction-to-check. All three lead into build, use as a user with feature-map, "
+        "make it a check with correction-to-check. All three lead into build with no-comments, use as a user with feature-map, "
         "fresh check with fresh-verifier and open PR, inside the one-way-doors guard, which runs on every tool call. "
         "A dashed arrow hands the PR to a person, who resolves it."
     )

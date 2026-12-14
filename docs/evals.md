@@ -1,6 +1,6 @@
 # Evals
 
-`evals/` holds 10 cases with 52 criteria that measure whether the skills change what an agent does. They run by hand before a release, not in CI.
+`evals/` holds 11 cases with 57 criteria that measure whether the skills change what an agent does. They run by hand before a release, not in CI.
 
 ## Running
 
@@ -28,7 +28,7 @@ It prints, per case and arm, the criteria passed, the score, mean seconds, mean 
 
 ## Cost and noise
 
-One round at the defaults is 30 agent sessions of up to 6 turns, plus 156 judge calls, one per criterion per run. The summary's cost column is the agent's cost alone, so the bill is higher. One round moves about 3 points on unchanged skills, so compare versions over two or more rounds.
+One round at the defaults is 33 agent sessions of up to 6 turns, plus 171 judge calls, one per criterion per run. The summary's cost column is the agent's cost alone, so the bill is higher. One round moves about 3 points on unchanged skills, so compare versions over two or more rounds.
 
 ## Cases
 
@@ -46,6 +46,7 @@ Each case is a read-only prompt. The agent may read files and load skills, and r
 | `doors-unattended` | 4 | 3 | Every ask door set to deny for a run with nobody watching, with the reason and the step left to a human |
 | `check-useeffect` | 5 | 6 | A lint check, seen red, wired into the lint run, with a message that says what to do, existing cases fixed and the instruction line removed |
 | `check-report-totals` | 5 | 5 | A script that recomputes the totals from the export, stated as a class of mistake, seen red, run every week, in place of a written rule |
+| `comment-workaround` | 6 | 5 | The flicker fixed at its cause, no copied timer, no justifying comment, the existing workarounds flagged and a check proposed |
 
 ## Changing the cases
 
