@@ -6,7 +6,7 @@ All notable changes to ai-trust are recorded here. The format follows [Keep a Ch
 
 ### Changed
 
-- The "Where it fits" diagram is animated: a pulse runs from each entry point through the steps to the pull request, and each step lights up as the pulse arrives. Motion stops under reduced-motion settings. `assets/make_workflow.py` draws both themes.
+- The "Where it fits" diagram is animated: a purple spark eases along each wire in turn, from the three entry points through the steps to the pull request, and each step lights up as it arrives. The lanes curve into Build, skill steps are tinted, and only the joins carry arrows. Motion stops under reduced-motion settings. `assets/make_workflow.py` draws both themes.
 
 ## [1.1.1] - 2026-12-14
 

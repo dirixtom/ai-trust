@@ -1,113 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1612 354" width="1612" height="354" role="img" aria-labelledby="title desc">
-<title id="title">Where ai-trust acts in a session with an agent and in an automated agent run</title>
-<desc id="desc">Three flows join into one. Session with agent: plan, define proof with proof-of-done. Automated agent: ticket or trigger, define proof. Feedback: correction or review comment, make it a check with correction-to-check. All three lead into build, use as a user with feature-map, fresh check with fresh-verifier and open PR, inside the one-way-doors guard, which runs on every tool call. A dashed arrow hands the PR to a person, who resolves it.</desc>
-<style>
-  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; text-anchor: middle; }
-  .t { font-size: 14px; font-weight: 600; }
-  .m { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; }
-  .s { font-size: 12px; }
-  .l, .g { font-size: 13px; font-weight: 600; text-anchor: start; }
-  .gs { font-size: 12px; text-anchor: end; }
-  .spark { fill: none; stroke: #4493f8; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40 4000; stroke-dashoffset: 40; opacity: 0; animation-duration: 11.2s; animation-timing-function: linear; animation-iteration-count: infinite; }
-  .flash { opacity: 0; animation-duration: 11.2s; animation-timing-function: ease-out; animation-iteration-count: infinite; }
-  .guard { stroke-dasharray: 6 4; animation: march 4s linear infinite; }
-  @keyframes march { to { stroke-dashoffset: -20; } }
-  @keyframes k0 { 0%, 13.39% { opacity: 0; } 17.41% { opacity: 1; } 30.36%, 100% { opacity: 0; } }
-  @keyframes k1 { 0%, 0.00% { stroke-dashoffset: 40; opacity: 0; } 0.45% { opacity: 1; } 13.84% { opacity: 1; } 14.29%, 100% { stroke-dashoffset: -33.0; opacity: 0; } }
-  @keyframes k2 { 0%, 14.29% { stroke-dashoffset: 40; opacity: 0; } 14.73% { opacity: 1; } 31.70% { opacity: 1; } 32.14%, 100% { stroke-dashoffset: -205.0; opacity: 0; } }
-  @keyframes k3 { 0%, 13.39% { opacity: 0; } 17.41% { opacity: 1; } 30.36%, 100% { opacity: 0; } }
-  @keyframes k4 { 0%, 0.00% { stroke-dashoffset: 40; opacity: 0; } 0.45% { opacity: 1; } 13.84% { opacity: 1; } 14.29%, 100% { stroke-dashoffset: -33.0; opacity: 0; } }
-  @keyframes k5 { 0%, 14.29% { stroke-dashoffset: 40; opacity: 0; } 14.73% { opacity: 1; } 31.70% { opacity: 1; } 32.14%, 100% { stroke-dashoffset: -107.0; opacity: 0; } }
-  @keyframes k6 { 0%, 13.39% { opacity: 0; } 17.41% { opacity: 1; } 30.36%, 100% { opacity: 0; } }
-  @keyframes k7 { 0%, 0.00% { stroke-dashoffset: 40; opacity: 0; } 0.45% { opacity: 1; } 13.84% { opacity: 1; } 14.29%, 100% { stroke-dashoffset: -33.0; opacity: 0; } }
-  @keyframes k8 { 0%, 14.29% { stroke-dashoffset: 40; opacity: 0; } 14.73% { opacity: 1; } 31.70% { opacity: 1; } 32.14%, 100% { stroke-dashoffset: -205.0; opacity: 0; } }
-  @keyframes k9 { 0%, 31.25% { opacity: 0; } 35.27% { opacity: 1; } 48.21%, 100% { opacity: 0; } }
-  @keyframes k10 { 0%, 32.14% { stroke-dashoffset: 40; opacity: 0; } 32.59% { opacity: 1; } 45.98% { opacity: 1; } 46.43%, 100% { stroke-dashoffset: -33.0; opacity: 0; } }
-  @keyframes k11 { 0%, 45.54% { opacity: 0; } 49.55% { opacity: 1; } 62.50%, 100% { opacity: 0; } }
-  @keyframes k12 { 0%, 46.43% { stroke-dashoffset: 40; opacity: 0; } 46.88% { opacity: 1; } 60.27% { opacity: 1; } 60.71%, 100% { stroke-dashoffset: -33.0; opacity: 0; } }
-  @keyframes k13 { 0%, 59.82% { opacity: 0; } 63.84% { opacity: 1; } 76.79%, 100% { opacity: 0; } }
-  @keyframes k14 { 0%, 60.71% { stroke-dashoffset: 40; opacity: 0; } 61.16% { opacity: 1; } 74.55% { opacity: 1; } 75.00%, 100% { stroke-dashoffset: -33.0; opacity: 0; } }
-  @keyframes k15 { 0%, 74.11% { opacity: 0; } 78.12% { opacity: 1; } 91.07%, 100% { opacity: 0; } }
-  @keyframes k16 { 0%, 75.00% { stroke-dashoffset: 40; opacity: 0; } 75.45% { opacity: 1; } 92.41% { opacity: 1; } 92.86%, 100% { stroke-dashoffset: -107.0; opacity: 0; } }
-  @keyframes k17 { 0%, 91.96% { opacity: 0; } 95.98% { opacity: 1; } 99.91%, 100% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .spark, .flash, .guard { animation: none; } }
-  .k0 { animation-name: k0; }
-  .k3 { animation-name: k3; }
-  .k6 { animation-name: k6; }
-  .k9 { animation-name: k9; }
-  .k11 { animation-name: k11; }
-  .k13 { animation-name: k13; }
-  .k15 { animation-name: k15; }
-  .k17 { animation-name: k17; }
-</style>
-<defs>
-<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6e7681"/></marker>
-<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2a313c"/></pattern>
-</defs>
-<rect x="0.5" y="0.5" width="1611" height="353" rx="16" fill="#0d1117" stroke="#3d444d"/>
-<rect x="0.5" y="0.5" width="1611" height="353" rx="16" fill="url(#dots)"/>
-<g transform="translate(28 26)">
-<rect class="guard" x="572" y="94" width="736" height="110" rx="12" fill="#bb800926" stroke="#9e6a03" stroke-width="1.5"/>
-<text x="586" y="117" class="g" fill="#d29922">one-way-doors guard</text>
-<text x="1294" y="117" class="gs" fill="#d29922">every tool call · session: asks you · automated: denies</text>
-<text x="0" y="55" class="l" fill="#9198a1">Session with agent</text>
-<rect x="140" y="20.0" width="150" height="60" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
-<text x="215.0" y="55.0" class="t" fill="#e6edf3">Plan</text>
-<rect x="326" y="20.0" width="150" height="60" rx="8" fill="#151b23" stroke="#3fb950" stroke-width="1.5"/>
-<rect class="flash k0" x="326" y="20.0" width="150" height="60" rx="8" fill="#3fb950" fill-opacity=".1" stroke="#3fb950" stroke-width="2"/>
-<text x="401.0" y="46.0" class="t" fill="#e6edf3">Define proof</text>
-<text x="401.0" y="64.0" class="m" fill="#3fb950">proof-of-done</text>
-<path d="M290 50 L323 50" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M476 50 L517 50 Q531 50 531 64 L531 146 Q531 160 545 160 L583 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="0" y="165" class="l" fill="#9198a1">Automated agent</text>
-<rect x="140" y="130.0" width="150" height="60" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
-<text x="215.0" y="165.0" class="t" fill="#e6edf3">Ticket or trigger</text>
-<rect x="326" y="130.0" width="150" height="60" rx="8" fill="#151b23" stroke="#3fb950" stroke-width="1.5"/>
-<rect class="flash k3" x="326" y="130.0" width="150" height="60" rx="8" fill="#3fb950" fill-opacity=".1" stroke="#3fb950" stroke-width="2"/>
-<text x="401.0" y="156.0" class="t" fill="#e6edf3">Define proof</text>
-<text x="401.0" y="174.0" class="m" fill="#3fb950">proof-of-done</text>
-<path d="M290 160 L323 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M476 160 L583 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
-<text x="0" y="275" class="l" fill="#9198a1">Feedback</text>
-<rect x="140" y="240.0" width="150" height="60" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
-<text x="215.0" y="266.0" class="t" fill="#e6edf3">Correction</text>
-<text x="215.0" y="284.0" class="s" fill="#9198a1">or review comment</text>
-<rect x="326" y="240.0" width="150" height="60" rx="8" fill="#151b23" stroke="#3fb950" stroke-width="1.5"/>
-<rect class="flash k6" x="326" y="240.0" width="150" height="60" rx="8" fill="#3fb950" fill-opacity=".1" stroke="#3fb950" stroke-width="2"/>
-<text x="401.0" y="266.0" class="t" fill="#e6edf3">Make it a check</text>
-<text x="401.0" y="284.0" class="m" fill="#3fb950">correction-to-check</text>
-<path d="M290 270 L323 270" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M476 270 L517 270 Q531 270 531 256 L531 174 Q531 160 545 160 L583 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="586" y="130" width="150" height="60" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
-<rect class="flash k9" x="586" y="130" width="150" height="60" rx="8" fill="#4493f8" fill-opacity=".1" stroke="#4493f8" stroke-width="2"/>
-<text x="661.0" y="165" class="t" fill="#e6edf3">Build</text>
-<path d="M736 160 L769 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="772" y="130" width="150" height="60" rx="8" fill="#151b23" stroke="#3fb950" stroke-width="1.5"/>
-<rect class="flash k11" x="772" y="130" width="150" height="60" rx="8" fill="#3fb950" fill-opacity=".1" stroke="#3fb950" stroke-width="2"/>
-<text x="847.0" y="156" class="t" fill="#e6edf3">Use as a user</text>
-<text x="847.0" y="174" class="m" fill="#3fb950">feature-map</text>
-<path d="M922 160 L955 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="958" y="130" width="150" height="60" rx="8" fill="#151b23" stroke="#3fb950" stroke-width="1.5"/>
-<rect class="flash k13" x="958" y="130" width="150" height="60" rx="8" fill="#3fb950" fill-opacity=".1" stroke="#3fb950" stroke-width="2"/>
-<text x="1033.0" y="156" class="t" fill="#e6edf3">Fresh check</text>
-<text x="1033.0" y="174" class="m" fill="#3fb950">fresh-verifier</text>
-<path d="M1108 160 L1141 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="1144" y="130" width="150" height="60" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
-<rect class="flash k15" x="1144" y="130" width="150" height="60" rx="8" fill="#4493f8" fill-opacity=".1" stroke="#4493f8" stroke-width="2"/>
-<text x="1219.0" y="165" class="t" fill="#e6edf3">Open PR</text>
-<path d="M1294 160 L1401 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4" marker-end="url(#a)"/>
-<rect x="1404" y="130" width="150" height="60" rx="30" fill="#151b23" stroke="#6e7681" stroke-width="1" stroke-dasharray="4 4"/>
-<rect class="flash k17" x="1404" y="130" width="150" height="60" rx="30" fill="#4493f8" fill-opacity=".1" stroke="#4493f8" stroke-width="2"/>
-<text x="1479.0" y="165" class="t" fill="#6e7681">Resolve PR</text>
-<path class="spark" style="animation-name: k1" d="M290 50 L323 50"/>
-<path class="spark" style="animation-name: k2" d="M476 50 L517 50 Q531 50 531 64 L531 146 Q531 160 545 160 L583 160"/>
-<path class="spark" style="animation-name: k4" d="M290 160 L323 160"/>
-<path class="spark" style="animation-name: k5" d="M476 160 L583 160"/>
-<path class="spark" style="animation-name: k7" d="M290 270 L323 270"/>
-<path class="spark" style="animation-name: k8" d="M476 270 L517 270 Q531 270 531 256 L531 174 Q531 160 545 160 L583 160"/>
-<path class="spark" style="animation-name: k10" d="M736 160 L769 160"/>
-<path class="spark" style="animation-name: k12" d="M922 160 L955 160"/>
-<path class="spark" style="animation-name: k14" d="M1108 160 L1141 160"/>
-<path class="spark" style="animation-name: k16" d="M1294 160 L1401 160"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="356" viewBox="0 0 1800 356" role="img" aria-labelledby="title desc">
+  <title id="title">Where ai-trust acts in a session with an agent and in an automated agent run</title>
+  <desc id="desc">Three flows join into one. Session with agent: plan, define proof with proof-of-done. Automated agent: ticket or trigger, define proof. Feedback: correction or review comment, make it a check with correction-to-check. All three lead into build, use as a user with feature-map, fresh check with fresh-verifier and open PR, inside the one-way-doors guard, which runs on every tool call. A dashed arrow hands the PR to a person, who resolves it.</desc>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    .fg { fill: #e6e9ee; }
+    .mfg { fill: #9da5b1; }
+    .pri { fill: #9a9dff; }
+    .wire { fill: none; stroke: #9a9dff; stroke-width: 1.4; stroke-linecap: round; opacity: .65; }
+    .spark { fill: none; stroke: #9a9dff; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 6 4000; stroke-dashoffset: 9; animation: 8.0s ease-in-out infinite; }
+    .flash { opacity: 0; animation: 8.0s ease-out infinite; }
+    .guard { stroke-dasharray: 6 4; animation: march 4s linear infinite; }
+    @keyframes march { to { stroke-dashoffset: -20; } }
+    @keyframes k1 { 0%, 13.12% { opacity: 0; } 17.50% { opacity: 1; } 31.25%, 100% { opacity: 0; } }
+    .k1 { animation-name: k1; }
+    @keyframes k2 { 0%, 0.00% { stroke-dashoffset: 9; } 13.75%, 100% { stroke-dashoffset: -43.0; } }
+    @keyframes k3 { 0%, 13.75% { stroke-dashoffset: 9; } 32.50%, 100% { stroke-dashoffset: -167.3; } }
+    @keyframes k4 { 0%, 13.12% { opacity: 0; } 17.50% { opacity: 1; } 31.25%, 100% { opacity: 0; } }
+    .k4 { animation-name: k4; }
+    @keyframes k5 { 0%, 0.00% { stroke-dashoffset: 9; } 13.75%, 100% { stroke-dashoffset: -43.0; } }
+    @keyframes k6 { 0%, 13.75% { stroke-dashoffset: 9; } 32.50%, 100% { stroke-dashoffset: -96.0; } }
+    @keyframes k7 { 0%, 13.12% { opacity: 0; } 17.50% { opacity: 1; } 31.25%, 100% { opacity: 0; } }
+    .k7 { animation-name: k7; }
+    @keyframes k8 { 0%, 0.00% { stroke-dashoffset: 9; } 13.75%, 100% { stroke-dashoffset: -43.0; } }
+    @keyframes k9 { 0%, 13.75% { stroke-dashoffset: 9; } 32.50%, 100% { stroke-dashoffset: -167.3; } }
+    @keyframes k10 { 0%, 31.88% { opacity: 0; } 36.25% { opacity: 1; } 50.00%, 100% { opacity: 0; } }
+    .k10 { animation-name: k10; }
+    @keyframes k11 { 0%, 32.50% { stroke-dashoffset: 9; } 46.25%, 100% { stroke-dashoffset: -43.0; } }
+    @keyframes k12 { 0%, 45.63% { opacity: 0; } 50.00% { opacity: 1; } 63.75%, 100% { opacity: 0; } }
+    .k12 { animation-name: k12; }
+    @keyframes k13 { 0%, 46.25% { stroke-dashoffset: 9; } 60.00%, 100% { stroke-dashoffset: -43.0; } }
+    @keyframes k14 { 0%, 59.38% { opacity: 0; } 63.75% { opacity: 1; } 77.50%, 100% { opacity: 0; } }
+    .k14 { animation-name: k14; }
+    @keyframes k15 { 0%, 60.00% { stroke-dashoffset: 9; } 73.75%, 100% { stroke-dashoffset: -43.0; } }
+    @keyframes k16 { 0%, 73.12% { opacity: 0; } 77.50% { opacity: 1; } 91.25%, 100% { opacity: 0; } }
+    .k16 { animation-name: k16; }
+    @keyframes k17 { 0%, 73.75% { stroke-dashoffset: 9; } 90.00%, 100% { stroke-dashoffset: -100.0; } }
+    @keyframes k18 { 0%, 89.38% { opacity: 0; } 93.75% { opacity: 1; } 99.88%, 100% { opacity: 0; } }
+    .k18 { animation-name: k18; }
+    @media (prefers-reduced-motion: reduce) { .spark, .flash, .guard { animation: none; } }
+  </style>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#343b45" opacity=".8"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#9a9dff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="1799" height="355" rx="16" fill="#0b0f17" stroke="#343b45"/>
+  <rect x="0.5" y="0.5" width="1799" height="355" rx="16" fill="url(#dots)"/>
+  <g transform="translate(32 28)">
+  <rect class="guard" x="640" y="94" width="840" height="122" rx="14" fill="#bb80091f" stroke="#9e6a03" stroke-width="1.2"/>
+  <text x="656" y="116" class="mono" font-size="11" letter-spacing="1.4" fill="#d29922">ONE-WAY-DOORS GUARD</text>
+  <text x="1464" y="116" class="sans" font-size="12" text-anchor="end" fill="#d29922">every tool call · session: asks you · automated: denies</text>
+  <path class="wire" d="M348 50 L388 50"/>
+  <path class="wire" d="M560 50 C 604 50, 585 160, 629 160 L653 160"/>
+  <path class="wire" d="M348 160 L388 160"/>
+  <path class="wire" d="M560 160 L653 160" marker-end="url(#arrow)"/>
+  <path class="wire" d="M348 270 L388 270"/>
+  <path class="wire" d="M560 270 C 604 270, 585 160, 629 160 L653 160"/>
+  <path class="wire" d="M828 160 L868 160"/>
+  <path class="wire" d="M1040 160 L1080 160"/>
+  <path class="wire" d="M1252 160 L1292 160"/>
+  <path class="wire" d="M1464 160 L1561 160" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <path class="spark" style="animation-name: k2" d="M348 50 L388 50"/>
+  <path class="spark" style="animation-name: k3" d="M560 50 C 604 50, 585 160, 629 160 L653 160"/>
+  <path class="spark" style="animation-name: k5" d="M348 160 L388 160"/>
+  <path class="spark" style="animation-name: k6" d="M560 160 L653 160"/>
+  <path class="spark" style="animation-name: k8" d="M348 270 L388 270"/>
+  <path class="spark" style="animation-name: k9" d="M560 270 C 604 270, 585 160, 629 160 L653 160"/>
+  <path class="spark" style="animation-name: k11" d="M828 160 L868 160"/>
+  <path class="spark" style="animation-name: k13" d="M1040 160 L1080 160"/>
+  <path class="spark" style="animation-name: k15" d="M1252 160 L1292 160"/>
+  <path class="spark" style="animation-name: k17" d="M1464 160 L1561 160"/>
+  <text x="0" y="54" class="mono mfg" font-size="11" letter-spacing="1.4">SESSION WITH AGENT</text>
+  <rect x="176" y="20.0" width="172" height="60" rx="12" fill="#151b24" stroke="#343b45" stroke-width="1"/>
+  <text x="192" y="55.0" class="mono fg" font-size="14" font-weight="600">Plan</text>
+  <rect x="388" y="20.0" width="172" height="60" rx="12" fill="#151b24" stroke="#9a9dff" stroke-width="1.5"/>
+  <rect x="388" y="20.0" width="172" height="60" rx="12" fill="#9a9dff1f"/>
+  <rect class="flash k1" x="388" y="20.0" width="172" height="60" rx="12" fill="#9a9dff" fill-opacity=".12" stroke="#9a9dff" stroke-width="2"/>
+  <text x="404" y="44.0" class="mono pri" font-size="11" letter-spacing=".4">proof-of-done</text>
+  <text x="404" y="64.0" class="mono fg" font-size="14" font-weight="600">Define proof</text>
+  <text x="0" y="164" class="mono mfg" font-size="11" letter-spacing="1.4">AUTOMATED AGENT</text>
+  <rect x="176" y="130.0" width="172" height="60" rx="12" fill="#151b24" stroke="#343b45" stroke-width="1"/>
+  <text x="192" y="165.0" class="mono fg" font-size="14" font-weight="600">Ticket or trigger</text>
+  <rect x="388" y="130.0" width="172" height="60" rx="12" fill="#151b24" stroke="#9a9dff" stroke-width="1.5"/>
+  <rect x="388" y="130.0" width="172" height="60" rx="12" fill="#9a9dff1f"/>
+  <rect class="flash k4" x="388" y="130.0" width="172" height="60" rx="12" fill="#9a9dff" fill-opacity=".12" stroke="#9a9dff" stroke-width="2"/>
+  <text x="404" y="154.0" class="mono pri" font-size="11" letter-spacing=".4">proof-of-done</text>
+  <text x="404" y="174.0" class="mono fg" font-size="14" font-weight="600">Define proof</text>
+  <text x="0" y="274" class="mono mfg" font-size="11" letter-spacing="1.4">FEEDBACK</text>
+  <rect x="176" y="240.0" width="172" height="60" rx="12" fill="#151b24" stroke="#343b45" stroke-width="1"/>
+  <text x="192" y="267.0" class="mono fg" font-size="14" font-weight="600">Correction</text>
+  <text x="192" y="285.0" class="sans mfg" font-size="12">or review comment</text>
+  <rect x="388" y="240.0" width="172" height="60" rx="12" fill="#151b24" stroke="#9a9dff" stroke-width="1.5"/>
+  <rect x="388" y="240.0" width="172" height="60" rx="12" fill="#9a9dff1f"/>
+  <rect class="flash k7" x="388" y="240.0" width="172" height="60" rx="12" fill="#9a9dff" fill-opacity=".12" stroke="#9a9dff" stroke-width="2"/>
+  <text x="404" y="264.0" class="mono pri" font-size="11" letter-spacing=".4">correction-to-check</text>
+  <text x="404" y="284.0" class="mono fg" font-size="14" font-weight="600">Make it a check</text>
+  <rect x="656" y="130.0" width="172" height="60" rx="12" fill="#151b24" stroke="#343b45" stroke-width="1"/>
+  <rect class="flash k10" x="656" y="130.0" width="172" height="60" rx="12" fill="#9a9dff" fill-opacity=".12" stroke="#9a9dff" stroke-width="2"/>
+  <text x="672" y="165.0" class="mono fg" font-size="14" font-weight="600">Build</text>
+  <rect x="868" y="130.0" width="172" height="60" rx="12" fill="#151b24" stroke="#9a9dff" stroke-width="1.5"/>
+  <rect x="868" y="130.0" width="172" height="60" rx="12" fill="#9a9dff1f"/>
+  <rect class="flash k12" x="868" y="130.0" width="172" height="60" rx="12" fill="#9a9dff" fill-opacity=".12" stroke="#9a9dff" stroke-width="2"/>
+  <text x="884" y="154.0" class="mono pri" font-size="11" letter-spacing=".4">feature-map</text>
+  <text x="884" y="174.0" class="mono fg" font-size="14" font-weight="600">Use as a user</text>
+  <rect x="1080" y="130.0" width="172" height="60" rx="12" fill="#151b24" stroke="#9a9dff" stroke-width="1.5"/>
+  <rect x="1080" y="130.0" width="172" height="60" rx="12" fill="#9a9dff1f"/>
+  <rect class="flash k14" x="1080" y="130.0" width="172" height="60" rx="12" fill="#9a9dff" fill-opacity=".12" stroke="#9a9dff" stroke-width="2"/>
+  <text x="1096" y="154.0" class="mono pri" font-size="11" letter-spacing=".4">fresh-verifier</text>
+  <text x="1096" y="174.0" class="mono fg" font-size="14" font-weight="600">Fresh check</text>
+  <rect x="1292" y="130.0" width="172" height="60" rx="12" fill="#151b24" stroke="#343b45" stroke-width="1"/>
+  <rect class="flash k16" x="1292" y="130.0" width="172" height="60" rx="12" fill="#9a9dff" fill-opacity=".12" stroke="#9a9dff" stroke-width="2"/>
+  <text x="1308" y="165.0" class="mono fg" font-size="14" font-weight="600">Open PR</text>
+  <rect x="1564" y="130.0" width="172" height="60" rx="30" fill="#151b24" stroke="#343b45" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect class="flash k18" x="1564" y="130.0" width="172" height="60" rx="30" fill="#9a9dff" fill-opacity=".12" stroke="#9a9dff" stroke-width="2"/>
+  <text x="1650.0" y="165.0" class="mono mfg" font-size="14" font-weight="600" text-anchor="middle">Resolve PR</text>
+  </g>
 </svg>
