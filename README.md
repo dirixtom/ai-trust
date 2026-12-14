@@ -31,7 +31,7 @@ A session with an agent, an automated run and a correction all lead into the sam
 npx github:dirixtom/ai-trust
 ```
 
-This also works with `pnpm dlx github:dirixtom/ai-trust`. The installer looks for Claude Code, Codex, Copilot CLI, Cursor, Gemini CLI, Antigravity, OpenCode and Pi on your PATH, prints each command and then runs it. Cursor and OpenCode have no install command for a plugin on GitHub, so for them it copies the files into their config folders. Pass `--dry-run` to see what it would do without running anything. You need Node 18 or later. See [docs/installer.md](docs/installer.md).
+This also works with `pnpm dlx github:dirixtom/ai-trust`. The installer looks for Claude Code, Codex, Copilot CLI, Cursor, Gemini CLI, Antigravity, OpenCode and Pi on your PATH, prints each command and then runs it. Cursor and OpenCode have no install command for a plugin on GitHub, so for them it copies the files into their config folders. Pass `--dry-run` to see what it would do without running anything. You need Node 22 or later. See [docs/installer.md](docs/installer.md).
 
 The hook needs a POSIX `sh` and `python3`. On Windows, use Git Bash or WSL.
 

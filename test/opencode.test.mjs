@@ -1,5 +1,5 @@
 // The OpenCode plugin: it hands each tool call to the guard and blocks what the guard denies.
-// Run with `node --test`. Node 18+, no dependencies. Needs python3 on PATH, like the guard tests.
+// Run with `node --test`. Node 22+, no dependencies. Needs python3 on PATH, like the guard tests.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { copyFileSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ai-trust installer. Node 18+, no dependencies.
+// ai-trust installer. Node 22+, no dependencies.
 // Run with `npx github:dirixtom/ai-trust` or `pnpm dlx github:dirixtom/ai-trust`.
 import { spawnSync } from "node:child_process";
 import { accessSync, constants, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";

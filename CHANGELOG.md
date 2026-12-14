@@ -2,6 +2,12 @@
 
 All notable changes to ai-trust are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.2] - 2026-12-14
+
+### Changed
+
+- Node 22 or later, since Node 18 reached end of life. CI tests on Node 22 and 26 and uses the latest major of each action.
+
 ## [1.3.1] - 2026-12-14
 
 ### Changed

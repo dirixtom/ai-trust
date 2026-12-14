@@ -1,6 +1,6 @@
 // Repo bootstrap: `ai-trust repo [dir]` copies skills and the guard into one repository,
 // merges the hook into its Claude Code and Codex settings, and writes a starter register.
-// Run with `node --test`. Node 18+, no dependencies; the end-to-end tests need git and python3 on PATH.
+// Run with `node --test`. Node 22+, no dependencies; the end-to-end tests need git and python3 on PATH.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";

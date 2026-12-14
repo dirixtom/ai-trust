@@ -1,5 +1,5 @@
 // The Pi extension: it hands each tool call to the guard, blocks what the guard denies and asks on an ask door.
-// Run with `node --test`. Node 18+, no dependencies. Needs python3 on PATH, like the guard tests.
+// Run with `node --test`. Node 22+, no dependencies. Needs python3 on PATH, like the guard tests.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -98,7 +98,7 @@ test("a copy outside the package finds the guard in .agents/hooks from a subfold
   const dir = project();
   mkdirSync(join(dir, ".agents", "hooks"), { recursive: true });
   copyFileSync(join(ROOT, "hooks", "guard_one_way_doors.py"), join(dir, ".agents", "hooks", "guard_one_way_doors.py"));
-  // .mjs, since Node 18 loads a .js file with no package.json above it as CommonJS. Pi loads either through jiti.
+  // .mjs, so Node loads the copy as an ES module with no package.json above it. Pi loads either through jiti.
   const copy = join(dir, ".pi", "extensions", "ai-trust.mjs");
   mkdirSync(dirname(copy), { recursive: true });
   copyFileSync(EXTENSION, copy);

@@ -1,4 +1,4 @@
-// Minimal ZIP writer. Node 18+, no dependencies: deflate via node:zlib, CRC-32 by table (zlib.crc32 is Node 22+).
+// Minimal ZIP writer. Node 22+, no dependencies: deflate via node:zlib, CRC-32 by table.
 import { deflateRawSync } from "node:zlib";
 
 const CRC_TABLE = new Uint32Array(256).map((_, n) => {
