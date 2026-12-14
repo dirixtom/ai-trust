@@ -1,6 +1,6 @@
 {
   "name": "ai-trust",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Installer for the ai-trust plugins: finds your hosts and skill stacks and installs the core and matching add-ons.",
   "type": "module",

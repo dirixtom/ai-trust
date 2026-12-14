@@ -4,5 +4,7 @@ __pycache__/
 .env*
 !.env.example
 *.tfvars
-.claude/settings.local.json
+/CLAUDE.md
+/CLAUDE.local.md
+/.claude/
 evals/results/

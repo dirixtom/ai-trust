@@ -2,6 +2,12 @@
 
 All notable changes to ai-trust are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-14
+
+### Changed
+
+- `CONTRIBUTING.md` holds the repository layout, the checks to run and the rules for a change. The maintainer's `CLAUDE.md` and `.claude/settings.json` left the repository, and `.gitignore` keeps `CLAUDE.md`, `CLAUDE.local.md` and `.claude/` at the root out.
+
 ## [1.1.0] - 2026-12-14
 
 ### Added
