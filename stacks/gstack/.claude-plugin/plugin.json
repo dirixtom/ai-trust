@@ -1,0 +1,18 @@
+{
+  "name": "ai-trust-gstack",
+  "version": "1.0.0",
+  "description": "ai-trust rules for gstack: doors beside careful and guard, the fresh verifier on /qa-only before /gstack-ship, and gstack's CLAUDE.md sections kept.",
+  "author": {
+    "name": "Tom Dirix"
+  },
+  "homepage": "https://github.com/dirixtom/ai-trust",
+  "repository": "https://github.com/dirixtom/ai-trust",
+  "license": "MIT",
+  "keywords": [
+    "verification",
+    "guardrails",
+    "skills",
+    "gstack"
+  ],
+  "icon": "./assets/icon.png"
+}

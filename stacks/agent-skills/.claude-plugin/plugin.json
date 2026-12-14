@@ -1,0 +1,18 @@
+{
+  "name": "ai-trust-agent-skills",
+  "version": "1.0.0",
+  "description": "ai-trust rules for Addy Osmani's agent-skills: proof from tasks/todo.md, the fresh verifier after /review, and new checks recorded in CONSTRAINTS.md.",
+  "author": {
+    "name": "Tom Dirix"
+  },
+  "homepage": "https://github.com/dirixtom/ai-trust",
+  "repository": "https://github.com/dirixtom/ai-trust",
+  "license": "MIT",
+  "keywords": [
+    "verification",
+    "guardrails",
+    "skills",
+    "agent-skills"
+  ],
+  "icon": "./assets/icon.png"
+}

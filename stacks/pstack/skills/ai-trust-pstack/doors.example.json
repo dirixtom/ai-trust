@@ -1,0 +1,24 @@
+{
+  "doors": [
+    {
+      "name": "Merge a PR",
+      "tool": "Bash",
+      "match": "\\b(gh|origin)\\s+pr\\s+merge\\b",
+      "action": "ask",
+      "instead": "Leave the PR open with its verdict and checks green, and give the user the link."
+    },
+    {
+      "name": "Force-push",
+      "tool": "Bash",
+      "match": "\\bgit\\s+push\\b[^;&|]*\\s(--force|-f)\\b",
+      "action": "ask",
+      "instead": "Push a new commit, or report the rebase to the root agent."
+    },
+    {
+      "name": "Send a customer message",
+      "tool": "mcp__.*__(.*_)?(send|forward|schedule)_(mail|message|email|draft)",
+      "action": "deny",
+      "instead": "Save a draft and give the user the link."
+    }
+  ]
+}

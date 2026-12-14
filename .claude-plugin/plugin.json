@@ -1,0 +1,13 @@
+{
+  "name": "ai-trust",
+  "version": "1.0.0",
+  "description": "Verification skills and a one-way-door guard: proof of done, feature maps, fresh verifiers, corrections turned into checks.",
+  "author": {
+    "name": "Tom Dirix"
+  },
+  "repository": "https://github.com/dirixtom/ai-trust",
+  "homepage": "https://github.com/dirixtom/ai-trust",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "keywords": ["verification", "testing", "guardrails", "skills"]
+}

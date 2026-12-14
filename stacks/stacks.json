@@ -1,0 +1,42 @@
+[
+  {
+    "id": "mattpocock",
+    "name": "Matt Pocock's skills",
+    "homepage": "https://github.com/mattpocock/skills",
+    "plugins": ["mattpocock-skills@claude-plugins-official", "mattpocock-skills@mattpocock"],
+    "skills": ["wayfinder", "to-tickets", "implement-spec", "grill-with-docs", "setup-matt-pocock-skills"],
+    "paths": []
+  },
+  {
+    "id": "superpowers",
+    "name": "superpowers",
+    "homepage": "https://github.com/obra/superpowers",
+    "plugins": ["superpowers@claude-plugins-official", "superpowers@superpowers-marketplace"],
+    "skills": ["using-superpowers", "subagent-driven-development", "finishing-a-development-branch", "verification-before-completion", "diagnosing-superpowers"],
+    "paths": []
+  },
+  {
+    "id": "gstack",
+    "name": "gstack",
+    "homepage": "https://github.com/garrytan/gstack",
+    "plugins": ["gstack@gstack"],
+    "skills": ["office-hours", "autoplan", "plan-ceo-review", "plan-eng-review", "qa-only", "gstack-ship", "careful", "freeze", "unfreeze"],
+    "paths": ["~/.claude/skills/gstack/setup", "~/.claude/skills/gstack/careful/bin/check-careful.sh", "~/gstack/setup"]
+  },
+  {
+    "id": "agent-skills",
+    "name": "Addy Osmani's agent-skills",
+    "homepage": "https://github.com/addyosmani/agent-skills",
+    "plugins": ["agent-skills@addy-agent-skills", "agent-skills@agent-skills"],
+    "skills": ["using-agent-skills", "doubt-driven-development", "constraint-driven-development", "incremental-implementation", "browser-testing-with-devtools"],
+    "paths": []
+  },
+  {
+    "id": "pstack",
+    "name": "pstack",
+    "homepage": "https://github.com/cursor/plugins/tree/main/pstack",
+    "plugins": ["pstack@cursor-plugins", "pstack@pstack-claude"],
+    "skills": ["poteto-mode", "poteto-help", "setup-pstack", "principle-laziness-protocol", "principle-never-block-on-the-human"],
+    "paths": []
+  }
+]

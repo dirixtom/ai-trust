@@ -1,0 +1,25 @@
+{
+  "doors": [
+    {
+      "name": "Discard uncommitted work",
+      "tool": "Bash",
+      "match": "\\bgit\\s+reset\\s+[^;&|]*--hard\\b",
+      "action": "ask",
+      "instead": "git stash push -u -m \"before reset\", then reset."
+    },
+    {
+      "name": "Push a release tag",
+      "tool": "Bash",
+      "match": "\\bgit\\s+push\\b[^;&|]*(--tags|\\sv?\\d+\\.\\d+\\.\\d+)",
+      "action": "ask",
+      "instead": "Create the tag locally and give the user the push command."
+    },
+    {
+      "name": "Roll back production",
+      "tool": "Bash",
+      "match": "\\bgit\\s+revert\\b[^;|]*&&\\s*git\\s+push\\b",
+      "action": "ask",
+      "instead": "Commit the revert on a branch and give the user the push command."
+    }
+  ]
+}

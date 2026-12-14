@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"${CLAUDE_PLUGIN_ROOT:-${PLUGIN_ROOT:-$COPILOT_PLUGIN_ROOT}}/hooks/guard_one_way_doors.py\"; [ ! -f \"$f\" ] || exec python3 \"$f\""
+          }
+        ]
+      }
+    ]
+  }
+}

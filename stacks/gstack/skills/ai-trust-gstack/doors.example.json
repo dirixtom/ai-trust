@@ -1,0 +1,31 @@
+{
+  "doors": [
+    {
+      "name": "Send a message",
+      "tool": "mcp__.*__(.*_)?(send|forward|schedule)_(mail|message|email|draft)",
+      "action": "deny",
+      "instead": "Save a draft and give the user the link."
+    },
+    {
+      "name": "Merge a PR",
+      "tool": "Bash",
+      "match": "\\bgh\\s+pr\\s+merge\\b",
+      "action": "ask",
+      "instead": "Stop after /gstack-ship and give the user the PR link."
+    },
+    {
+      "name": "Deploy to production",
+      "tool": "Bash",
+      "match": "\\b(fly\\s+deploy|vercel\\s+[^;&|]*--prod)\\b",
+      "action": "ask",
+      "instead": "Deploy to staging or a preview and give the user the URL."
+    },
+    {
+      "name": "Destroy infra",
+      "tool": "Bash",
+      "match": "\\b(tofu|terraform)\\s+destroy\\b",
+      "action": "deny",
+      "instead": "Run tofu plan -destroy and show the plan."
+    }
+  ]
+}

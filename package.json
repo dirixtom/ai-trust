@@ -1,0 +1,25 @@
+{
+  "name": "ai-trust",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Installer for the ai-trust plugins: finds your hosts and skill stacks and installs the core and matching add-ons.",
+  "type": "module",
+  "bin": {
+    "ai-trust": "cli/ai-trust.mjs"
+  },
+  "files": [
+    "cli",
+    "skills",
+    "hooks",
+    "stacks",
+    ".claude-plugin"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": "github:dirixtom/ai-trust",
+  "license": "MIT"
+}

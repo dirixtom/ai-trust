@@ -1,0 +1,25 @@
+{
+  "doors": [
+    {
+      "name": "Mark a PR ready for review",
+      "tool": "Bash",
+      "match": "\\bgh\\s+pr\\s+ready\\b",
+      "action": "ask",
+      "instead": "Run fresh-verifier on the whole spec first, then mark the PR ready."
+    },
+    {
+      "name": "Merge a PR",
+      "tool": "Bash",
+      "match": "\\bgh\\s+pr\\s+merge\\b",
+      "action": "deny",
+      "instead": "Label the PR ready-for-human and give the user the link."
+    },
+    {
+      "name": "Force-push",
+      "tool": "Bash",
+      "match": "\\bgit\\s+push\\b[^;&|]*\\s(--force|-f)\\b",
+      "action": "deny",
+      "instead": "Push a new commit, or merge the integration branch tip into the branch."
+    }
+  ]
+}

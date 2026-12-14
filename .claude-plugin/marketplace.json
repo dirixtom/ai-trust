@@ -1,0 +1,39 @@
+{
+  "name": "ai-trust",
+  "owner": {
+    "name": "Tom Dirix"
+  },
+  "description": "ai-trust: verification skills and a one-way-door guard, with an optional add-on per skill stack.",
+  "plugins": [
+    {
+      "name": "ai-trust",
+      "source": "./",
+      "description": "Verification skills and a one-way-door guard: proof of done, feature maps, fresh verifiers, corrections turned into checks."
+    },
+    {
+      "name": "ai-trust-mattpocock",
+      "source": "./stacks/mattpocock",
+      "description": "ai-trust rules for Matt Pocock's skills."
+    },
+    {
+      "name": "ai-trust-superpowers",
+      "source": "./stacks/superpowers",
+      "description": "ai-trust rules for superpowers."
+    },
+    {
+      "name": "ai-trust-gstack",
+      "source": "./stacks/gstack",
+      "description": "ai-trust rules for gstack."
+    },
+    {
+      "name": "ai-trust-agent-skills",
+      "source": "./stacks/agent-skills",
+      "description": "ai-trust rules for Addy Osmani's agent-skills."
+    },
+    {
+      "name": "ai-trust-pstack",
+      "source": "./stacks/pstack",
+      "description": "ai-trust rules for pstack."
+    }
+  ]
+}

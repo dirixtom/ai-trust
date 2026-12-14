@@ -1,0 +1,39 @@
+{
+  "doors": [
+    {
+      "name": "Force-push",
+      "tool": "Bash",
+      "match": "\\bgit\\s+push\\b[^;&|]*\\s(--force|-f)\\b",
+      "action": "deny",
+      "instead": "Push a new commit on top."
+    },
+    {
+      "name": "Delete an unmerged branch",
+      "tool": "Bash",
+      "match": "\\bgit\\s+branch\\s+[^;&|]*-D\\b",
+      "action": "deny",
+      "instead": "Keep the branch and tell the user its name, or delete it with git branch -d once it is merged."
+    },
+    {
+      "name": "Force-remove a worktree",
+      "tool": "Bash",
+      "match": "\\bgit\\s+worktree\\s+remove\\b[^;&|]*\\s(--force|-f)\\b",
+      "action": "deny",
+      "instead": "Commit or stash the worktree's changes, then git worktree remove without --force."
+    },
+    {
+      "name": "Push a branch",
+      "tool": "Bash",
+      "match": "\\bgit\\s+push\\b",
+      "action": "ask",
+      "instead": "Keep the branch local and show the push command."
+    },
+    {
+      "name": "Merge into the base branch",
+      "tool": "Bash",
+      "match": "\\bgit\\s+merge(\\s|$)",
+      "action": "ask",
+      "instead": "Keep the branch as is and show the merge command."
+    }
+  ]
+}
