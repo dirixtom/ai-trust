@@ -8,31 +8,41 @@
   .s { font-size: 12px; }
   .l, .g { font-size: 13px; font-weight: 600; text-anchor: start; }
   .gs { font-size: 12px; text-anchor: end; }
-  .spark { fill: none; stroke: #4493f8; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 26 4000; stroke-dashoffset: 26; opacity: 0; filter: url(#glow); animation: 7.0s linear infinite; }
-  .p0 { animation-name: p0; } .p1 { animation-name: p1; } .p2 { animation-name: p2; }
-  .flash { opacity: 0; animation: 7.0s ease-out infinite; }
-  .fd0 { animation-name: fd0; } .fd1 { animation-name: fd1; } .fd2 { animation-name: fd2; }
-  .fm0 { animation-name: fm0; } .fm1 { animation-name: fm1; } .fm2 { animation-name: fm2; } .fm3 { animation-name: fm3; }
-  .fres { animation-name: fres; }
-  .guard { stroke-dasharray: 6 4; animation: march 3s linear infinite; }
+  .spark { fill: none; stroke: #4493f8; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 6 4000; stroke-dashoffset: 6; opacity: 0; animation-duration: 11.2s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+  .flash { opacity: 0; animation-duration: 11.2s; animation-timing-function: ease-out; animation-iteration-count: infinite; }
+  .guard { stroke-dasharray: 6 4; animation: march 4s linear infinite; }
   @keyframes march { to { stroke-dashoffset: -20; } }
-  @keyframes p0 { 0%, 9.42% { stroke-dashoffset: 26; opacity: 0; } 9.56% { opacity: 1; } 89.66% { opacity: 1; } 89.81%, 100% { stroke-dashoffset: -1212.0; opacity: 0; } }
-  @keyframes fd0 { 0%, 11.04% { opacity: 0; } 14.61% { opacity: 1; } 26.04%, 100% { opacity: 0; } }
-  @keyframes p1 { 0%, 15.78% { stroke-dashoffset: 26; opacity: 0; } 15.92% { opacity: 1; } 89.66% { opacity: 1; } 89.81%, 100% { stroke-dashoffset: -1114.0; opacity: 0; } }
-  @keyframes fd1 { 0%, 17.40% { opacity: 0; } 20.97% { opacity: 1; } 32.40%, 100% { opacity: 0; } }
-  @keyframes p2 { 0%, 9.42% { stroke-dashoffset: 26; opacity: 0; } 9.56% { opacity: 1; } 89.66% { opacity: 1; } 89.81%, 100% { stroke-dashoffset: -1212.0; opacity: 0; } }
-  @keyframes fd2 { 0%, 11.04% { opacity: 0; } 14.61% { opacity: 1; } 26.04%, 100% { opacity: 0; } }
-  @keyframes fm0 { 0%, 34.29% { opacity: 0; } 37.86% { opacity: 1; } 49.29%, 100% { opacity: 0; } }
-  @keyframes fm1 { 0%, 46.36% { opacity: 0; } 49.94% { opacity: 1; } 61.36%, 100% { opacity: 0; } }
-  @keyframes fm2 { 0%, 58.44% { opacity: 0; } 62.01% { opacity: 1; } 73.44%, 100% { opacity: 0; } }
-  @keyframes fm3 { 0%, 70.52% { opacity: 0; } 74.09% { opacity: 1; } 85.52%, 100% { opacity: 0; } }
-  @keyframes fres { 0%, 87.40% { opacity: 0; } 90.97% { opacity: 1; } 99.86%, 100% { opacity: 0; } }
+  @keyframes k0 { 0%, 13.39% { opacity: 0; } 17.41% { opacity: 1; } 30.36%, 100% { opacity: 0; } }
+  @keyframes k1 { 0%, 0.00% { stroke-dashoffset: 6; opacity: 0; } 0.45% { opacity: 1; } 13.84% { opacity: 1; } 14.29%, 100% { stroke-dashoffset: -33.0; opacity: 0; } }
+  @keyframes k2 { 0%, 14.29% { stroke-dashoffset: 6; opacity: 0; } 14.73% { opacity: 1; } 31.70% { opacity: 1; } 32.14%, 100% { stroke-dashoffset: -205.0; opacity: 0; } }
+  @keyframes k3 { 0%, 13.39% { opacity: 0; } 17.41% { opacity: 1; } 30.36%, 100% { opacity: 0; } }
+  @keyframes k4 { 0%, 0.00% { stroke-dashoffset: 6; opacity: 0; } 0.45% { opacity: 1; } 13.84% { opacity: 1; } 14.29%, 100% { stroke-dashoffset: -33.0; opacity: 0; } }
+  @keyframes k5 { 0%, 14.29% { stroke-dashoffset: 6; opacity: 0; } 14.73% { opacity: 1; } 31.70% { opacity: 1; } 32.14%, 100% { stroke-dashoffset: -107.0; opacity: 0; } }
+  @keyframes k6 { 0%, 13.39% { opacity: 0; } 17.41% { opacity: 1; } 30.36%, 100% { opacity: 0; } }
+  @keyframes k7 { 0%, 0.00% { stroke-dashoffset: 6; opacity: 0; } 0.45% { opacity: 1; } 13.84% { opacity: 1; } 14.29%, 100% { stroke-dashoffset: -33.0; opacity: 0; } }
+  @keyframes k8 { 0%, 14.29% { stroke-dashoffset: 6; opacity: 0; } 14.73% { opacity: 1; } 31.70% { opacity: 1; } 32.14%, 100% { stroke-dashoffset: -205.0; opacity: 0; } }
+  @keyframes k9 { 0%, 31.25% { opacity: 0; } 35.27% { opacity: 1; } 48.21%, 100% { opacity: 0; } }
+  @keyframes k10 { 0%, 32.14% { stroke-dashoffset: 6; opacity: 0; } 32.59% { opacity: 1; } 45.98% { opacity: 1; } 46.43%, 100% { stroke-dashoffset: -33.0; opacity: 0; } }
+  @keyframes k11 { 0%, 45.54% { opacity: 0; } 49.55% { opacity: 1; } 62.50%, 100% { opacity: 0; } }
+  @keyframes k12 { 0%, 46.43% { stroke-dashoffset: 6; opacity: 0; } 46.88% { opacity: 1; } 60.27% { opacity: 1; } 60.71%, 100% { stroke-dashoffset: -33.0; opacity: 0; } }
+  @keyframes k13 { 0%, 59.82% { opacity: 0; } 63.84% { opacity: 1; } 76.79%, 100% { opacity: 0; } }
+  @keyframes k14 { 0%, 60.71% { stroke-dashoffset: 6; opacity: 0; } 61.16% { opacity: 1; } 74.55% { opacity: 1; } 75.00%, 100% { stroke-dashoffset: -33.0; opacity: 0; } }
+  @keyframes k15 { 0%, 74.11% { opacity: 0; } 78.12% { opacity: 1; } 91.07%, 100% { opacity: 0; } }
+  @keyframes k16 { 0%, 75.00% { stroke-dashoffset: 6; opacity: 0; } 75.45% { opacity: 1; } 92.41% { opacity: 1; } 92.86%, 100% { stroke-dashoffset: -107.0; opacity: 0; } }
+  @keyframes k17 { 0%, 91.96% { opacity: 0; } 95.98% { opacity: 1; } 99.91%, 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .spark, .flash, .guard { animation: none; } }
+  .k0 { animation-name: k0; }
+  .k3 { animation-name: k3; }
+  .k6 { animation-name: k6; }
+  .k9 { animation-name: k9; }
+  .k11 { animation-name: k11; }
+  .k13 { animation-name: k13; }
+  .k15 { animation-name: k15; }
+  .k17 { animation-name: k17; }
 </style>
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6e7681"/></marker>
 <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2a313c"/></pattern>
-<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <rect x="0.5" y="0.5" width="1611" height="353" rx="16" fill="#0d1117" stroke="#3d444d"/>
 <rect x="0.5" y="0.5" width="1611" height="353" rx="16" fill="url(#dots)"/>
@@ -43,55 +53,61 @@
 <text x="0" y="55" class="l" fill="#9198a1">Session with agent</text>
 <rect x="140" y="20.0" width="150" height="60" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
 <text x="215.0" y="55.0" class="t" fill="#e6edf3">Plan</text>
+<rect x="326" y="20.0" width="150" height="60" rx="8" fill="#151b23" stroke="#3fb950" stroke-width="1.5"/>
+<rect class="flash k0" x="326" y="20.0" width="150" height="60" rx="8" fill="#3fb950" fill-opacity=".1" stroke="#3fb950" stroke-width="2"/>
+<text x="401.0" y="46.0" class="t" fill="#e6edf3">Define proof</text>
+<text x="401.0" y="64.0" class="m" fill="#3fb950">proof-of-done</text>
 <path d="M290 50 L323 50" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M476 50 L517 50 Q531 50 531 64 L531 146 Q531 160 545 160 L583 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="0" y="165" class="l" fill="#9198a1">Automated agent</text>
 <rect x="140" y="130.0" width="150" height="60" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
 <text x="215.0" y="165.0" class="t" fill="#e6edf3">Ticket or trigger</text>
+<rect x="326" y="130.0" width="150" height="60" rx="8" fill="#151b23" stroke="#3fb950" stroke-width="1.5"/>
+<rect class="flash k3" x="326" y="130.0" width="150" height="60" rx="8" fill="#3fb950" fill-opacity=".1" stroke="#3fb950" stroke-width="2"/>
+<text x="401.0" y="156.0" class="t" fill="#e6edf3">Define proof</text>
+<text x="401.0" y="174.0" class="m" fill="#3fb950">proof-of-done</text>
 <path d="M290 160 L323 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M476 160 L583 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
 <text x="0" y="275" class="l" fill="#9198a1">Feedback</text>
 <rect x="140" y="240.0" width="150" height="60" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
 <text x="215.0" y="266.0" class="t" fill="#e6edf3">Correction</text>
 <text x="215.0" y="284.0" class="s" fill="#9198a1">or review comment</text>
-<path d="M290 270 L323 270" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M476 270 L517 270 Q531 270 531 256 L531 174 Q531 160 545 160 L583 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="531" cy="160" r="3" fill="#6e7681"/>
-<path d="M736 160 L769 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M922 160 L955 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M1108 160 L1141 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M1294 160 L1401 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4" marker-end="url(#a)"/>
-<path class="spark p0" d="M290 50 L517 50 Q531 50 531 64 L531 146 Q531 160 545 160 L1404 160"/>
-<path class="spark p1" d="M290 160 L1404 160"/>
-<path class="spark p2" d="M290 270 L517 270 Q531 270 531 256 L531 174 Q531 160 545 160 L1404 160"/>
-<rect x="326" y="20.0" width="150" height="60" rx="8" fill="#151b23" stroke="#3fb950" stroke-width="1.5"/>
-<rect class="flash fd0" x="326" y="20.0" width="150" height="60" rx="8" fill="#3fb950" fill-opacity=".12" stroke="#3fb950" stroke-width="2"/>
-<text x="401.0" y="46.0" class="t" fill="#e6edf3">Define proof</text>
-<text x="401.0" y="64.0" class="m" fill="#3fb950">proof-of-done</text>
-<rect x="326" y="130.0" width="150" height="60" rx="8" fill="#151b23" stroke="#3fb950" stroke-width="1.5"/>
-<rect class="flash fd1" x="326" y="130.0" width="150" height="60" rx="8" fill="#3fb950" fill-opacity=".12" stroke="#3fb950" stroke-width="2"/>
-<text x="401.0" y="156.0" class="t" fill="#e6edf3">Define proof</text>
-<text x="401.0" y="174.0" class="m" fill="#3fb950">proof-of-done</text>
 <rect x="326" y="240.0" width="150" height="60" rx="8" fill="#151b23" stroke="#3fb950" stroke-width="1.5"/>
-<rect class="flash fd2" x="326" y="240.0" width="150" height="60" rx="8" fill="#3fb950" fill-opacity=".12" stroke="#3fb950" stroke-width="2"/>
+<rect class="flash k6" x="326" y="240.0" width="150" height="60" rx="8" fill="#3fb950" fill-opacity=".1" stroke="#3fb950" stroke-width="2"/>
 <text x="401.0" y="266.0" class="t" fill="#e6edf3">Make it a check</text>
 <text x="401.0" y="284.0" class="m" fill="#3fb950">correction-to-check</text>
+<path d="M290 270 L323 270" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M476 270 L517 270 Q531 270 531 256 L531 174 Q531 160 545 160 L583 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="586" y="130" width="150" height="60" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
-<rect class="flash fm0" x="586" y="130" width="150" height="60" rx="8" fill="#4493f8" fill-opacity=".12" stroke="#4493f8" stroke-width="2"/>
+<rect class="flash k9" x="586" y="130" width="150" height="60" rx="8" fill="#4493f8" fill-opacity=".1" stroke="#4493f8" stroke-width="2"/>
 <text x="661.0" y="165" class="t" fill="#e6edf3">Build</text>
+<path d="M736 160 L769 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
 <rect x="772" y="130" width="150" height="60" rx="8" fill="#151b23" stroke="#3fb950" stroke-width="1.5"/>
-<rect class="flash fm1" x="772" y="130" width="150" height="60" rx="8" fill="#3fb950" fill-opacity=".12" stroke="#3fb950" stroke-width="2"/>
+<rect class="flash k11" x="772" y="130" width="150" height="60" rx="8" fill="#3fb950" fill-opacity=".1" stroke="#3fb950" stroke-width="2"/>
 <text x="847.0" y="156" class="t" fill="#e6edf3">Use as a user</text>
 <text x="847.0" y="174" class="m" fill="#3fb950">feature-map</text>
+<path d="M922 160 L955 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
 <rect x="958" y="130" width="150" height="60" rx="8" fill="#151b23" stroke="#3fb950" stroke-width="1.5"/>
-<rect class="flash fm2" x="958" y="130" width="150" height="60" rx="8" fill="#3fb950" fill-opacity=".12" stroke="#3fb950" stroke-width="2"/>
+<rect class="flash k13" x="958" y="130" width="150" height="60" rx="8" fill="#3fb950" fill-opacity=".1" stroke="#3fb950" stroke-width="2"/>
 <text x="1033.0" y="156" class="t" fill="#e6edf3">Fresh check</text>
 <text x="1033.0" y="174" class="m" fill="#3fb950">fresh-verifier</text>
+<path d="M1108 160 L1141 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
 <rect x="1144" y="130" width="150" height="60" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
-<rect class="flash fm3" x="1144" y="130" width="150" height="60" rx="8" fill="#4493f8" fill-opacity=".12" stroke="#4493f8" stroke-width="2"/>
+<rect class="flash k15" x="1144" y="130" width="150" height="60" rx="8" fill="#4493f8" fill-opacity=".1" stroke="#4493f8" stroke-width="2"/>
 <text x="1219.0" y="165" class="t" fill="#e6edf3">Open PR</text>
+<path d="M1294 160 L1401 160" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4" marker-end="url(#a)"/>
 <rect x="1404" y="130" width="150" height="60" rx="30" fill="#151b23" stroke="#6e7681" stroke-width="1" stroke-dasharray="4 4"/>
-<rect class="flash fres" x="1404" y="130" width="150" height="60" rx="30" fill="#4493f8" fill-opacity=".12" stroke="#4493f8" stroke-width="2"/>
+<rect class="flash k17" x="1404" y="130" width="150" height="60" rx="30" fill="#4493f8" fill-opacity=".1" stroke="#4493f8" stroke-width="2"/>
 <text x="1479.0" y="165" class="t" fill="#6e7681">Resolve PR</text>
+<path class="spark" style="animation-name: k1" d="M290 50 L323 50"/>
+<path class="spark" style="animation-name: k2" d="M476 50 L517 50 Q531 50 531 64 L531 146 Q531 160 545 160 L583 160"/>
+<path class="spark" style="animation-name: k4" d="M290 160 L323 160"/>
+<path class="spark" style="animation-name: k5" d="M476 160 L583 160"/>
+<path class="spark" style="animation-name: k7" d="M290 270 L323 270"/>
+<path class="spark" style="animation-name: k8" d="M476 270 L517 270 Q531 270 531 256 L531 174 Q531 160 545 160 L583 160"/>
+<path class="spark" style="animation-name: k10" d="M736 160 L769 160"/>
+<path class="spark" style="animation-name: k12" d="M922 160 L955 160"/>
+<path class="spark" style="animation-name: k14" d="M1108 160 L1141 160"/>
+<path class="spark" style="animation-name: k16" d="M1294 160 L1401 160"/>
 </g>
 </svg>
