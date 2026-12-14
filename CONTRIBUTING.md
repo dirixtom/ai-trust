@@ -15,7 +15,7 @@ ai-trust has no build and no dependencies. `package.json` only names the Node 18
 | `test/` | Node tests for the installer, the add-ons and repo lint |
 | `evals/` | Eval cases and graders, see [docs/evals.md](docs/evals.md) |
 | `docs/` | User docs, and spec maps under `docs/specs/` |
-| `assets/` | Icon and README diagrams |
+| `assets/` | Icon, README diagrams and `make_workflow.py`, which draws them |
 
 ## Checking a change
 

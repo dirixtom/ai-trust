@@ -2,6 +2,12 @@
 
 All notable changes to ai-trust are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2] - 2026-12-14
+
+### Changed
+
+- The "Where it fits" diagram is animated: a purple spark eases along each wire in turn, from the three entry points through the steps to the pull request, and each step lights up as it arrives. The lanes curve into Build, skill steps are tinted, and only the joins carry arrows. Motion stops under reduced-motion settings. `assets/make_workflow.py` draws both themes.
+
 ## [1.1.1] - 2026-12-14
 
 ### Changed
