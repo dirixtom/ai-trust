@@ -49,9 +49,9 @@
   <rect x="0.5" y="0.5" width="1799" height="355" rx="16" fill="#f6f8fa" stroke="#d4d8de"/>
   <rect x="0.5" y="0.5" width="1799" height="355" rx="16" fill="url(#dots)"/>
   <g transform="translate(32 28)">
-  <rect class="guard" x="640" y="94" width="840" height="122" rx="14" fill="#fff8c5" stroke="#d4a72c" stroke-width="1.2"/>
-  <text x="656" y="116" class="mono" font-size="11" letter-spacing="1.4" fill="#7d4e00">ONE-WAY-DOORS GUARD</text>
-  <text x="1464" y="116" class="sans" font-size="12" text-anchor="end" fill="#7d4e00">every tool call · session: asks you · automated: denies</text>
+  <rect class="guard" x="640" y="94" width="840" height="122" rx="14" fill="#5537eb08" stroke="#5537eb59" stroke-width="1.2"/>
+  <text x="656" y="116" class="mono" font-size="11" letter-spacing="1.4" fill="#5537eb">ONE-WAY-DOORS GUARD</text>
+  <text x="1464" y="116" class="sans" font-size="12" text-anchor="end" fill="#5537eb">every tool call · session: asks you · automated: denies</text>
   <path class="wire" d="M348 50 L388 50"/>
   <path class="wire" d="M560 50 C 604 50, 585 160, 629 160 L653 160"/>
   <path class="wire" d="M348 160 L388 160"/>

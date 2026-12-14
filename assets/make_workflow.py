@@ -36,12 +36,12 @@ THEMES = {
     "light": dict(
         card="#f6f8fa", line="#d4d8de", dot="#d4d8de", node="#ffffff",
         fg="#0c121a", muted="#4b525d", pri="#5537eb", pri_fill="#5537eb14", wire_opacity=".5",
-        guard_fill="#fff8c5", guard_stroke="#d4a72c", guard_fg="#7d4e00",
+        guard_fill="#5537eb08", guard_stroke="#5537eb59", guard_fg="#5537eb",
     ),
     "dark": dict(
         card="#0b0f17", line="#343b45", dot="#343b45", node="#151b24",
         fg="#e6e9ee", muted="#9da5b1", pri="#9a9dff", pri_fill="#9a9dff1f", wire_opacity=".65",
-        guard_fill="#bb80091f", guard_stroke="#9e6a03", guard_fg="#d29922",
+        guard_fill="#9a9dff0d", guard_stroke="#9a9dff59", guard_fg="#9a9dff",
     ),
 }
 
