@@ -34,7 +34,7 @@ claude plugin validate .
 for d in stacks/*/; do claude plugin validate "$d"; done
 ```
 
-CI runs the same checks on every pull request.
+CI runs the same checks on every pull request, and `.github/check-authors.sh` fails a pull request with a commit that names Claude as author, committer or co-author.
 
 ## Rules
 

@@ -2,6 +2,12 @@
 
 All notable changes to ai-trust are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.3] - 2026-12-14
+
+### Added
+
+- CI job `authors`: `.github/check-authors.sh` fails a pull request when a commit names Claude as author, committer or co-author, since a squash merge would list Claude as a contributor.
+
 ## [1.1.2] - 2026-12-14
 
 ### Changed
