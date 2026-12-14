@@ -49,10 +49,13 @@ The project folders are every folder from the session's working folder up to the
 | Copilot CLI | With the plugin, or a bootstrapped repository | Blocks | Asks you; denies in autopilot and the cloud agent |
 | Codex | After you trust the hook in `/hooks` | Blocks | Denies, and tells the agent to hand the step to you |
 | OpenCode | With the installer's plugin, or a bootstrapped repository | Blocks | Denies, and tells the agent to hand the step to you |
+| Pi | With the Pi package, or a bootstrapped repository | Blocks | Asks you; denies when Pi has no UI |
+| Cursor | In a bootstrapped repository, through `.claude/settings.json` | Blocks | Not checked yet |
+| Antigravity | No | | |
 | Gemini CLI | No | | |
 | Claude apps | No | | |
 
-A deny exits 2 with the reason on stderr, which blocks on every host that runs the guard, and prints a JSON decision that Copilot CLI and the OpenCode plugin read beside it. An ask is answered in each host's own JSON shape. More per host: [hosts](hosts.md).
+A deny exits 2 with the reason on stderr, which blocks on every host that runs the guard, and prints a JSON decision that Copilot CLI and the OpenCode and Pi plugins read beside it. An ask is answered in each host's own JSON shape. More per host: [hosts](hosts.md).
 
 ## A broken register
 
@@ -75,7 +78,7 @@ The `deny` door prints its reason and `exit 2`. Then the sibling:
 echo '{"tool_name": "Bash", "tool_input": {"command": "tofu plan -destroy"}}' | python3 "$GUARD"; echo "exit $?"
 ```
 
-It prints nothing and `exit 0`. An `ask` door prints JSON with `"permissionDecision": "ask"` and exits 0. Add `"turn_id": "test"` to the sample to see the Codex answer, `"timestamp": 0` to see the Copilot CLI one, or `"host": "opencode"` to see the OpenCode one.
+It prints nothing and `exit 0`. An `ask` door prints JSON with `"permissionDecision": "ask"` and exits 0. Add `"turn_id": "test"` to the sample to see the Codex answer, `"timestamp": 0` to see the Copilot CLI one, or `"host": "opencode"` to see the OpenCode one. Pi reads the Claude Code shape.
 
 ## Starter registers
 

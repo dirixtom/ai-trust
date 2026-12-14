@@ -28,6 +28,8 @@ HOST_FIELDS = {
     "copilot": {"session_id": "s", "timestamp": "2026-12-10T10:00:00Z"},
     # What the OpenCode plugin, opencode/ai-trust.js, sends.
     "opencode": {"session_id": "s", "host": "opencode"},
+    # What the Pi extension, pi/ai-trust.js, sends.
+    "pi": {"host": "pi"},
 }
 
 
@@ -118,6 +120,12 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(decision, "deny")
         self.assertIn("Apply infrastructure", reason)
         self.assertIn("tell the user the exact step", reason)
+
+    def test_ask_keeps_the_claude_shape_on_pi_which_asks_itself(self):
+        self.register(DOORS)
+        decision, reason = self.run_hook("Bash", {"command": "tofu apply"}, host="pi")
+        self.assertEqual(decision, "ask")
+        self.assertIn("Apply infrastructure", reason)
 
     def test_ask_becomes_deny_on_opencode_which_cannot_ask(self):
         self.register(DOORS)

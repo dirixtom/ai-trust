@@ -14,7 +14,9 @@ const REPO = "dirixtom/ai-trust";
 const GIT_URL = `https://github.com/${REPO}.git`;
 const MARKETPLACE = "ai-trust";
 const CORE = "ai-trust";
-const HOST_IDS = ["claude", "codex", "copilot", "gemini", "opencode"];
+const HOST_IDS = ["claude", "codex", "copilot", "cursor", "gemini", "agy", "opencode", "pi"];
+// Commands that mark a host as present, when they differ from its id. agy is Antigravity's CLI.
+const HOST_BINS = { cursor: ["cursor-agent", "cursor"] };
 const MAX_DEPTH = 7;
 const MAX_DIRS = 20000;
 const SKIP_DIRS = new Set(["node_modules", ".git"]);
@@ -37,7 +39,7 @@ Options:
   --stack <id>     Add this stack's add-on even if not detected, repeatable: ${STACK_IDS.join(", ")}
   --no-stacks      Skip stack detection, install the core and any --stack add-ons only
   --json           Machine-readable output
-  --home <dir>     Home folder to search for stacks and to install OpenCode under
+  --home <dir>     Home folder to search for stacks and to copy files under
                    (default: AI_TRUST_HOME or your home)
   -h, --help       Print this help
 `;
@@ -95,7 +97,7 @@ function onPath(name) {
 }
 
 function findHosts(ids) {
-  return ids.map((id) => ({ id, path: onPath(id) }));
+  return ids.map((id) => ({ id, path: (HOST_BINS[id] || [id]).map(onPath).find(Boolean) || null }));
 }
 
 // Stacks
@@ -151,10 +153,14 @@ function skillRoots(home, project) {
     join(home, ".codex", "skills"),
     join(home, ".copilot"),
     join(home, ".gemini"),
+    join(home, ".gemini", "config", "skills"),
+    join(home, ".pi", "agent", "skills"),
+    join(home, ".cursor", "plugins"),
     join(opencodeConfig(home), "skills"),
     join(project, ".claude", "skills"),
     join(project, ".agents", "skills"),
     join(project, ".opencode", "skills"),
+    join(project, ".pi", "skills"),
   ];
 }
 
@@ -193,6 +199,9 @@ function hostCommands(host, stackIds) {
       ...stackIds.map((id) => ["gemini", "skills", "install", GIT_URL, "--path", `stacks/${id}/skills`]),
     ];
   }
+  // Pi and Antigravity install the core from the repository and get each add-on's skill as files.
+  if (host === "pi") return [["pi", "install", `git:github.com/${REPO}`]];
+  if (host === "agy") return [["agy", "plugin", "install", `https://github.com/${REPO}`]];
   const install = host === "codex" ? "add" : "install";
   const plugins = [CORE, ...stackIds.map((id) => `${CORE}-${id}`)];
   return [
@@ -203,8 +212,11 @@ function hostCommands(host, stackIds) {
 
 const HOST_NOTES = {
   codex: "Codex runs plugin hooks only once you trust them: open /hooks in Codex and trust ai-trust's hook.",
+  cursor: "Cursor has no command to install a plugin from GitHub, so it is copied to its local plugins. Restart Cursor to load it, and run the installer again to update it. Skills only: the guard runs in a repository set up with `ai-trust repo`.",
   gemini: "Gemini gets the skills only, no hook.",
+  agy: "Antigravity gets the skills only, no hook.",
   opencode: "OpenCode has no plugin marketplace, so these files are copied. Run the installer again to update them. An ask door denies on OpenCode.",
+  pi: "Pi runs the guard as an extension and asks on an ask door. Update with `pi update`.",
 };
 
 const OPENCODE_PLUGIN = "ai-trust.js";
@@ -221,6 +233,36 @@ function opencodeFiles(home, stackIds) {
   files.push({ path: plugin, write: () => writeText(plugin, readFileSync(join(ROOT, "opencode", OPENCODE_PLUGIN))) });
   files.push({ path: guard, write: () => writeText(guard, readFileSync(join(ROOT, "hooks", GUARD))) });
   return files;
+}
+
+// Each add-on's skill, copied into a host's skills folder.
+function addOnFiles(skillsDir, stackIds) {
+  return appSkills(stackIds)
+    .filter(({ name }) => name.startsWith(`${CORE}-`))
+    .map(({ name, dir }) => ({ path: join(skillsDir, name) + "/", write: () => copyDir(dir, join(skillsDir, name)) }));
+}
+
+// Cursor's local plugin: the manifest and every skill, core and add-on, in one folder.
+function cursorFiles(home, stackIds) {
+  const plugin = join(home, ".cursor", "plugins", "local", CORE);
+  const manifest = join(plugin, ".cursor-plugin", "plugin.json");
+  return [
+    { path: manifest, write: () => writeText(manifest, readFileSync(join(ROOT, ".cursor-plugin", "plugin.json"))) },
+    ...appSkills(stackIds).map(({ name, dir }) => ({
+      path: join(plugin, "skills", name) + "/",
+      write: () => copyDir(dir, join(plugin, "skills", name)),
+    })),
+  ];
+}
+
+// The commands and files one host gets.
+function hostStep(h, home, stackIds) {
+  if (h.id === "opencode") return { host: h.id, path: h.path, commands: [], files: opencodeFiles(home, stackIds) };
+  if (h.id === "cursor") return { host: h.id, path: h.path, commands: [], files: cursorFiles(home, stackIds) };
+  const step = { host: h.id, path: h.path, commands: hostCommands(h.id, stackIds) };
+  const skillsDir = { pi: join(home, ".pi", "agent", "skills"), agy: join(home, ".gemini", "config", "skills") }[h.id];
+  if (skillsDir && stackIds.length) step.files = addOnFiles(skillsDir, stackIds);
+  return step;
 }
 
 function runCommand(path, argv, json) {
@@ -258,11 +300,7 @@ function install(opts, { home, project }) {
   const hosts = all.filter((h) => h.path);
   const stacks = selectStacks(opts, home, project);
   const stackIds = stacks.map((s) => s.id);
-  const plan = hosts.map((h) =>
-    h.id === "opencode"
-      ? { host: h.id, path: h.path, commands: [], files: opencodeFiles(home, stackIds) }
-      : { host: h.id, path: h.path, commands: hostCommands(h.id, stackIds) },
-  );
+  const plan = hosts.map((h) => hostStep(h, home, stackIds));
 
   for (const h of missing) console.error(`${h.id}: not found on PATH`);
   if (!hosts.length && !missing.length) {
@@ -371,6 +409,7 @@ const REPO_HOOK_COMMAND =
   `[ ! -f "$d/$g" ] || exec python3 "$d/$g"`;
 const SKILL_TARGETS = [".claude/skills", ".agents/skills"];
 const OPENCODE_REPO_PLUGIN = `.opencode/plugins/${OPENCODE_PLUGIN}`;
+const PI_REPO_EXTENSION = ".pi/extensions/ai-trust.js";
 // Claude Code's project settings, also read by Copilot CLI, and Codex's project hooks file.
 const HOOK_FILES = [".claude/settings.json", ".codex/hooks.json"];
 const REGISTERS = [".claude/one-way-doors.json", ".agents/one-way-doors.json"];
@@ -463,6 +502,8 @@ function repoPlan(dir, stacks) {
   plan.push({ path: GUARD_PATH, write: () => writeText(at(GUARD_PATH), readFileSync(join(ROOT, "hooks", GUARD))) });
   // OpenCode reads the skills above and finds the guard from this plugin.
   plan.push({ path: OPENCODE_REPO_PLUGIN, write: () => writeText(at(OPENCODE_REPO_PLUGIN), readFileSync(join(ROOT, "opencode", OPENCODE_PLUGIN))) });
+  // So does Pi, once the project is trusted, through this extension.
+  plan.push({ path: PI_REPO_EXTENSION, write: () => writeText(at(PI_REPO_EXTENSION), readFileSync(join(ROOT, "pi", "ai-trust.js"))) });
 
   for (const file of HOOK_FILES) {
     let data = {};

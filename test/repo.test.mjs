@@ -139,6 +139,7 @@ test("a fresh repository gets the skills, the guard, both hook entries and a sta
     readFileSync(join(fx.repo, ".opencode", "plugins", "ai-trust.js"), "utf8"),
     readFileSync(join(ROOT, "opencode", "ai-trust.js"), "utf8"),
   );
+  assert.equal(readFileSync(join(fx.repo, ".pi", "extensions", "ai-trust.js"), "utf8"), readFileSync(join(ROOT, "pi", "ai-trust.js"), "utf8"));
 
   const expected = { hooks: { PreToolUse: [{ hooks: [{ type: "command", command: HOOK_COMMAND }] }] } };
   assert.deepEqual(readJson(join(fx.repo, ".claude", "settings.json")), expected);
@@ -152,7 +153,7 @@ test("a fresh repository gets the skills, the guard, both hook entries and a sta
   }
   assert.equal(guardDoorCount(register), names.length);
 
-  for (const path of [".claude/skills/", ".agents/skills/", ".agents/hooks/guard_one_way_doors.py", ".opencode/plugins/ai-trust.js", ".claude/settings.json", ".codex/hooks.json", ".claude/one-way-doors.json"]) {
+  for (const path of [".claude/skills/", ".agents/skills/", ".agents/hooks/guard_one_way_doors.py", ".opencode/plugins/ai-trust.js", ".pi/extensions/ai-trust.js", ".claude/settings.json", ".codex/hooks.json", ".claude/one-way-doors.json"]) {
     assert.ok(r.out.includes(path), `output lacks ${path}:\n${r.out}`);
   }
   assert.match(r.out, /Codex runs project hooks only once .*\/hooks/);
@@ -334,7 +335,7 @@ test("--dry-run prints the file plan and writes nothing", () => {
   assert.equal(r.code, 0, r.err);
   assert.deepEqual(snapshot(fx.repo), before);
   assert.match(r.out, /dry run/i);
-  for (const path of [".agents/hooks/guard_one_way_doors.py", ".opencode/plugins/ai-trust.js", ".claude/settings.json", ".codex/hooks.json", ".claude/one-way-doors.json"]) {
+  for (const path of [".agents/hooks/guard_one_way_doors.py", ".opencode/plugins/ai-trust.js", ".pi/extensions/ai-trust.js", ".claude/settings.json", ".codex/hooks.json", ".claude/one-way-doors.json"]) {
     assert.ok(r.out.includes(path), `output lacks ${path}:\n${r.out}`);
   }
 });

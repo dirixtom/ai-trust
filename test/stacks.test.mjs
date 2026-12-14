@@ -15,7 +15,7 @@ const readJson = (file) => JSON.parse(readFileSync(join(ROOT, file), "utf8"));
 const catalogue = () => readJson("stacks/stacks.json");
 
 function versionFiles() {
-  const files = [".claude-plugin/plugin.json"];
+  const files = [".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", "plugin.json"];
   for (const id of STACK_IDS) files.push(`stacks/${id}/.claude-plugin/plugin.json`);
   if (existsSync(join(ROOT, "package.json"))) files.push("package.json");
   return files;

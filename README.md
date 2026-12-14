@@ -2,7 +2,7 @@
 
 A set of agent skills and one hook I use to keep coding agents honest about when work is done. The skills ask the agent to agree on proof before it edits, check the result the way a user would, and hand it to a second agent that did not build it. The hook stops actions you list as irreversible, such as sends, deletes, payments and deploys.
 
-Written for Claude Code. The skills also work in Codex, Copilot CLI, OpenCode, Gemini CLI and the Claude apps.
+The skills are plain `SKILL.md` folders, so any agent that reads Agent Skills can use them: Claude Code, Codex, Cursor, Copilot CLI, OpenCode, Pi, Antigravity, Gemini CLI and the Claude apps among them. The hook runs wherever the host lets a plugin stop a tool call.
 
 ## Skills
 
@@ -31,7 +31,7 @@ A session with an agent, an automated run and a correction all lead into the sam
 npx github:dirixtom/ai-trust
 ```
 
-This also works with `pnpm dlx github:dirixtom/ai-trust`. The installer looks for Claude Code, Codex, Copilot CLI, Gemini CLI and OpenCode on your PATH, prints each command and then runs it. OpenCode has no plugin marketplace, so for OpenCode it copies the skills and the guard plugin into `~/.config/opencode`. Pass `--dry-run` to see what it would do without running anything. You need Node 18 or later. See [docs/installer.md](docs/installer.md).
+This also works with `pnpm dlx github:dirixtom/ai-trust`. The installer looks for Claude Code, Codex, Copilot CLI, Cursor, Gemini CLI, Antigravity, OpenCode and Pi on your PATH, prints each command and then runs it. Cursor and OpenCode have no install command for a plugin on GitHub, so for them it copies the files into their config folders. Pass `--dry-run` to see what it would do without running anything. You need Node 18 or later. See [docs/installer.md](docs/installer.md).
 
 The hook needs a POSIX `sh` and `python3`. On Windows, use Git Bash or WSL.
 
@@ -50,8 +50,17 @@ codex plugin add ai-trust@ai-trust
 copilot plugin marketplace add dirixtom/ai-trust
 copilot plugin install ai-trust@ai-trust
 
+# Cursor, skills only: copies the plugin into ~/.cursor/plugins/local
+npx github:dirixtom/ai-trust --host cursor
+
 # OpenCode: copies the skills and the guard plugin into ~/.config/opencode
 npx github:dirixtom/ai-trust --host opencode
+
+# Pi: the skills and the guard extension
+pi install git:github.com/dirixtom/ai-trust
+
+# Antigravity, skills only
+agy plugin install https://github.com/dirixtom/ai-trust
 
 # Gemini CLI, skills only
 gemini skills install https://github.com/dirixtom/ai-trust.git --path skills

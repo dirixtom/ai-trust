@@ -22,7 +22,8 @@ Add every tool that sends, deletes, pays, publishes, activates or overwrites pro
 | Copilot CLI | Blocks | Asks the user, denies in autopilot and the cloud agent |
 | Codex | Blocks | Denies and tells the agent to hand the step to the user |
 | OpenCode | Blocks | Denies and tells the agent to hand the step to the user |
+| Pi | Blocks | Asks the user, denies when Pi has no UI |
 
-The hook runs on these four hosts only. On Codex it runs only after the user trusts it in `/hooks`. On Gemini CLI and the Claude apps nothing enforces the register, so tell the user which steps are doors and stop before each one. A broken register blocks every tool except file reads and edits, skills and subagents, so fix it first.
+The hook runs on these five hosts, and on Cursor in a repository whose `.claude/settings.json` wires it. On Codex it runs only after the user trusts it in `/hooks`. On Antigravity, Gemini CLI and the Claude apps nothing enforces the register, so tell the user which steps are doors and stop before each one. A broken register blocks every tool except file reads and edits, skills and subagents, so fix it first.
 
 Each door is done when a sample call piped to `hooks/guard_one_way_doors.py` exits 2 for `deny`, or prints `ask` for `ask`, and its reversible sibling, such as `tofu plan` or a draft, passes with no output. A credential that cannot do the action is the stronger block.
