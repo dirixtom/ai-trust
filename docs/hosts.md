@@ -1,13 +1,16 @@
 # Hosts
 
-One plugin manifest, `.claude-plugin/plugin.json`, and one hook file, `hooks/hooks.json`, serve Claude Code, Codex and Copilot CLI. OpenCode runs the same guard through a small plugin, `opencode/ai-trust.js`. Gemini CLI and the Claude apps take the skills alone. The [installer](installer.md) runs the commands below for every host it finds.
+One plugin manifest, `.claude-plugin/plugin.json`, and one hook file, `hooks/hooks.json`, serve Claude Code, Codex and Copilot CLI. OpenCode and Pi run the same guard through a small plugin, `opencode/ai-trust.js`, and an extension, `pi/ai-trust.js`. Cursor (`.cursor-plugin/plugin.json`), Antigravity (`plugin.json`), Gemini CLI and the Claude apps take the skills alone. The [installer](installer.md) runs the commands below for every host it finds.
 
 | Host | Skills | Guard | `ask` door | Install |
 |---|---|---|---|---|
 | Claude Code | yes | yes | Asks you | Plugin |
 | Codex | yes | After you trust it in `/hooks` | Denies | Plugin |
 | Copilot CLI | yes | yes | Asks you; denies in autopilot and the cloud agent | Plugin |
+| Cursor | yes | In a [bootstrapped repository](installer.md#repo) | Not checked yet | Files copied by the installer |
 | OpenCode | yes | yes | Denies | Files copied by the installer |
+| Pi | yes | yes | Asks you; denies without a UI | Pi package |
+| Antigravity | yes | no | | Plugin |
 | Gemini CLI | yes | no | | Skills folder |
 | Claude apps | yes | no | | One ZIP per skill |
 
@@ -63,6 +66,38 @@ npx github:dirixtom/ai-trust --host opencode
 - The plugin looks for the guard beside itself, then in `.agents/hooks/` from the session's folder up, which is where a [bootstrapped repository](installer.md#repo) keeps it. With no guard, or no `python3`, every tool passes.
 - Checked with OpenCode 1.19.6.
 
+## Cursor
+
+```bash
+npx github:dirixtom/ai-trust --host cursor
+```
+
+- Cursor installs plugins from its marketplace, not from a GitHub URL, so the installer copies `.cursor-plugin/plugin.json`, the five skills and each add-on's skill into `~/.cursor/plugins/local/ai-trust/`. Restart Cursor to load it, and run the installer again to update.
+- The installer finds Cursor through `cursor-agent` or `cursor` on PATH.
+- The plugin carries no hook. Cursor also runs the hooks in a repository's `.claude/settings.json`, which is how a [bootstrapped repository](installer.md#repo) reaches it.
+
+## Pi
+
+```bash
+pi install git:github.com/dirixtom/ai-trust
+```
+
+- The repository is a Pi package: the `pi` key in `package.json` names the extension, `pi/ai-trust.js`, and the five skills. `pi update` updates it, and `-l` installs it for one project.
+- The installer copies each add-on's skill to `~/.pi/agent/skills/`.
+- The extension runs the guard on every `tool_call` and blocks the call with the guard's reason when it denies.
+- `ask` shows Pi's confirm dialog. In print and JSON mode Pi has no UI, so there an `ask` door blocks.
+- Pi names its tools in lower case. The extension sends the guard Claude Code's names: `Bash` for `bash`, `Glob` for `find`, `LS` for `ls`.
+- The extension looks for the guard in its own package, then in `.agents/hooks/` from the session's folder up. With no guard, or no `python3`, every tool passes.
+
+## Antigravity
+
+```bash
+agy plugin install https://github.com/dirixtom/ai-trust
+```
+
+- Antigravity reads the root `plugin.json` and the five skills. The installer copies each add-on's skill to `~/.gemini/config/skills/`.
+- No guard yet: Antigravity's hook format is not settled.
+
 ## Gemini CLI
 
 ```bash
@@ -88,4 +123,4 @@ npx github:dirixtom/ai-trust claude-apps
 
 ## One repository, no plugins
 
-`npx github:dirixtom/ai-trust repo` copies the skills and the guard into a repository and wires the guard into `.claude/settings.json` for Claude Code and Copilot CLI, `.codex/hooks.json` for Codex and `.opencode/plugins/ai-trust.js` for OpenCode. Codex still asks you to trust the project hook in `/hooks`. Files written: [installer](installer.md#repo).
+`npx github:dirixtom/ai-trust repo` copies the skills and the guard into a repository and wires the guard into `.claude/settings.json` for Claude Code and Copilot CLI, `.codex/hooks.json` for Codex, `.opencode/plugins/ai-trust.js` for OpenCode and `.pi/extensions/ai-trust.js` for Pi. Codex still asks you to trust the project hook in `/hooks`. Files written: [installer](installer.md#repo).

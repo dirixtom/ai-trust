@@ -20,9 +20,10 @@ tools. "action" defaults to "deny".
 Hosts: Claude Code, Codex and Copilot CLI all send tool_name and tool_input, and
 so does the OpenCode plugin (opencode/ai-trust.js), which adds "host": "opencode"
 and "tool_names": every name the tool can match, since OpenCode names an MCP tool
-<server>_<tool>. A deny exits 2 with the reason on stderr, which blocks on every
-host. An ask is answered in the host's own JSON shape; Codex and OpenCode cannot
-ask, so there it denies.
+<server>_<tool>. The Pi extension (pi/ai-trust.js) adds "host": "pi" and reads
+the Claude Code shape. A deny exits 2 with the reason on stderr, which blocks on
+every host. An ask is answered in the host's own JSON shape; Codex and OpenCode
+cannot ask, so there it denies.
 """
 import json
 import os

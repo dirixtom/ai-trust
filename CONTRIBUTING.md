@@ -11,7 +11,9 @@ ai-trust has no build and no dependencies. `package.json` only names the Node 18
 | `stacks/<id>/` | One add-on plugin per skill stack, catalogued in `stacks/stacks.json` |
 | `cli/` | The installer, run with `npx github:dirixtom/ai-trust` |
 | `opencode/` | The OpenCode plugin that runs the guard |
+| `pi/` | The Pi extension that runs the guard, named in `package.json` under `pi` |
 | `.claude-plugin/` | The core plugin manifest and the marketplace |
+| `.cursor-plugin/`, `plugin.json` | The Cursor and Antigravity manifests |
 | `test/` | Node tests for the installer, the add-ons and repo lint |
 | `evals/` | Eval cases and graders, see [docs/evals.md](docs/evals.md) |
 | `docs/` | User docs, and spec maps under `docs/specs/` |

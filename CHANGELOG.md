@@ -2,6 +2,19 @@
 
 All notable changes to ai-trust are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-14
+
+### Added
+
+- Pi support. The repository is a Pi package: `pi install git:github.com/dirixtom/ai-trust` installs the five skills and `pi/ai-trust.js`, an extension that runs the guard on every tool call. An `ask` door shows Pi's confirm dialog, and blocks when Pi has no UI.
+- Cursor support. `.cursor-plugin/plugin.json` describes the skills, and the installer copies it with the skills into `~/.cursor/plugins/local/ai-trust/`.
+- Antigravity support. A root `plugin.json` lets `agy plugin install https://github.com/dirixtom/ai-trust` install the skills.
+- The installer finds `cursor-agent` or `cursor`, `agy` and `pi`, and copies each add-on's skill for Pi and Antigravity. `ai-trust repo` also writes `.pi/extensions/ai-trust.js`.
+
+### Changed
+
+- The README names the skills as plain Agent Skills for any host that reads `SKILL.md`.
+
 ## [1.1.4] - 2026-12-14
 
 ### Removed

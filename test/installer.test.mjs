@@ -374,6 +374,75 @@ test("install --dry-run --json lists OpenCode's files and writes none", () => {
   assert.ok(!existsSync(config));
 });
 
+// Pi, Antigravity and Cursor
+
+test("install on Pi installs the repository as a Pi package and copies each add-on's skill", () => {
+  const [stack] = STACKS;
+  const fx = fixture({ hosts: ["pi"] });
+  const r = run(fx, ["--no-stacks", "--stack", stack.id]);
+  assert.equal(r.code, 0, r.err);
+  assert.deepEqual(fx.calls(), [`pi install git:github.com/${REPO}`]);
+  const skill = join(fx.home, ".pi", "agent", "skills", `ai-trust-${stack.id}`, "SKILL.md");
+  assert.equal(readFileSync(skill, "utf8"), readFileSync(join(ROOT, "stacks", stack.id, "skills", `ai-trust-${stack.id}`, "SKILL.md"), "utf8"));
+  assert.match(r.out, /pi: installed/);
+  assert.match(r.out, /asks on an ask door/);
+});
+
+test("install on Antigravity installs the plugin from GitHub and copies each add-on's skill", () => {
+  const [stack] = STACKS;
+  const fx = fixture({ hosts: ["agy"] });
+  const r = run(fx, ["--no-stacks", "--stack", stack.id]);
+  assert.equal(r.code, 0, r.err);
+  assert.deepEqual(fx.calls(), [`agy plugin install https://github.com/${REPO}`]);
+  assert.ok(existsSync(join(fx.home, ".gemini", "config", "skills", `ai-trust-${stack.id}`, "SKILL.md")));
+  assert.match(r.out, /Antigravity gets the skills only/);
+});
+
+test("a failed host command leaves its add-on skills unwritten", () => {
+  const [stack] = STACKS;
+  const fx = fixture({ hosts: ["pi"], failing: ["pi"] });
+  const r = run(fx, ["--no-stacks", "--stack", stack.id]);
+  assert.equal(r.code, 1);
+  assert.ok(!existsSync(join(fx.home, ".pi")));
+});
+
+test("install on Cursor copies the plugin manifest and every skill into its local plugins and runs nothing", () => {
+  const [stack] = STACKS;
+  const fx = fixture({ hosts: ["cursor-agent"] });
+  const plugin = join(fx.home, ".cursor", "plugins", "local", "ai-trust");
+  const r = run(fx, ["--no-stacks", "--stack", stack.id]);
+  assert.equal(r.code, 0, r.err);
+  assert.deepEqual(fx.calls(), []);
+  assert.equal(readFileSync(join(plugin, ".cursor-plugin", "plugin.json"), "utf8"), readFileSync(join(ROOT, ".cursor-plugin", "plugin.json"), "utf8"));
+  for (const name of [...CORE_SKILLS, `ai-trust-${stack.id}`]) assert.ok(existsSync(join(plugin, "skills", name, "SKILL.md")), name);
+  assert.match(r.out, /cursor: installed/);
+});
+
+test("detect finds Cursor through either of its commands", () => {
+  for (const bin of ["cursor-agent", "cursor"]) {
+    const fx = fixture({ hosts: [bin] });
+    const r = run(fx, ["detect", "--json", "--no-stacks"]);
+    assert.equal(r.code, 0, r.err);
+    assert.deepEqual(JSON.parse(r.out).hosts, [{ id: "cursor", path: join(fx.bin, bin) }]);
+  }
+});
+
+test("install --dry-run --json lists the commands and files of every new host in order", () => {
+  const [stack] = STACKS;
+  const fx = fixture({ hosts: ["pi", "agy", "cursor"] });
+  const r = run(fx, ["--no-stacks", "--stack", stack.id, "--dry-run", "--json"]);
+  assert.equal(r.code, 0, r.err);
+  const plan = JSON.parse(r.out).plan;
+  assert.deepEqual(plan.map((s) => s.host), ["cursor", "agy", "pi"]);
+  assert.deepEqual(plan[2], {
+    host: "pi",
+    commands: [["pi", "install", `git:github.com/${REPO}`]],
+    files: [join(fx.home, ".pi", "agent", "skills", `ai-trust-${stack.id}`) + "/"],
+  });
+  assert.deepEqual(fx.calls(), []);
+  assert.ok(!existsSync(join(fx.home, ".cursor")));
+});
+
 test("package.json runs the installer through npx and ships what later modes copy", () => {
   const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
   assert.equal(pkg.name, "ai-trust");
@@ -384,7 +453,7 @@ test("package.json runs the installer through npx and ships what later modes cop
   assert.equal(pkg.scripts.test, "node --test");
   assert.equal(pkg.dependencies, undefined);
   assert.equal(pkg.devDependencies, undefined);
-  for (const dir of ["cli", "skills", "hooks", "opencode", "stacks", ".claude-plugin"]) {
+  for (const dir of ["cli", "skills", "hooks", "opencode", "pi", "stacks", ".claude-plugin", ".cursor-plugin", "plugin.json"]) {
     assert.ok(pkg.files.includes(dir), `files lacks ${dir}`);
     assert.ok(existsSync(join(ROOT, dir)), `${dir} missing`);
   }
