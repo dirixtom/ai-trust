@@ -17,9 +17,12 @@ Door shape:
 regex searched in the Bash command, or in the JSON of the input for other
 tools. "action" defaults to "deny".
 
-Hosts: Claude Code, Codex and Copilot CLI all send tool_name and tool_input.
-A deny exits 2 with the reason on stderr, which blocks on all three. An ask is
-answered in the host's own JSON shape; Codex cannot ask, so there it denies.
+Hosts: Claude Code, Codex and Copilot CLI all send tool_name and tool_input, and
+so does the OpenCode plugin (opencode/ai-trust.js), which adds "host": "opencode"
+and "tool_names": every name the tool can match, since OpenCode names an MCP tool
+<server>_<tool>. A deny exits 2 with the reason on stderr, which blocks on every
+host. An ask is answered in the host's own JSON shape; Codex and OpenCode cannot
+ask, so there it denies.
 """
 import json
 import os
@@ -35,6 +38,8 @@ REPAIR_TOOLS = {"Read", "Edit", "Write", "Glob", "Grep", "apply_patch",
 
 
 def host_of(event):
+    if event.get("host") == "opencode":
+        return "opencode"
     if "turn_id" in event:
         return "codex"
     if "timestamp" in event:
@@ -50,7 +55,7 @@ def deny(reason):
 
 
 def ask(reason, host):
-    if host == "codex":
+    if host in ("codex", "opencode"):
         deny(reason + " This host cannot ask for approval, so the door stays shut: "
                       "tell the user the exact step and let them take it.")
     if host == "copilot":
@@ -143,6 +148,10 @@ def main():
         sys.exit(0)
 
     tool = event.get("tool_name", "")
+    names = event.get("tool_names")
+    if not isinstance(names, list) or not all(isinstance(n, str) for n in names):
+        names = []
+    names = [tool] + names
     tool_input = event.get("tool_input")
     if not isinstance(tool_input, dict):
         tool_input = {}
@@ -162,7 +171,7 @@ def main():
 
     hits = [
         d for d in doors
-        if d["tool"].fullmatch(tool) and (d["match"] is None or d["match"].search(haystack))
+        if any(d["tool"].fullmatch(n) for n in names) and (d["match"] is None or d["match"].search(haystack))
     ]
     if not hits:
         sys.exit(0)

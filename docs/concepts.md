@@ -62,7 +62,7 @@ A deterministic test of a [correction](#correction): a type, lint rule, test, ho
 
 ### Host
 
-The program the agent runs in: Claude Code, Codex, Copilot CLI, Gemini CLI or the Claude apps. What each host gets: [hosts](hosts.md).
+The program the agent runs in: Claude Code, Codex, Copilot CLI, OpenCode, Gemini CLI or the Claude apps. What each host gets: [hosts](hosts.md).
 
 ### Stack
 

@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -35,8 +35,10 @@ function fixture({ hosts = HOSTS, failing = [] } = {}) {
   return { home, project, bin, log, calls: () => readFileSync(log, "utf8").split("\n").filter(Boolean) };
 }
 
-function run(fx, args) {
+function run(fx, args, extraEnv = {}) {
   const env = { ...process.env, PATH: fx.bin, AI_TRUST_HOME: fx.home };
+  delete env.XDG_CONFIG_HOME;
+  Object.assign(env, extraEnv);
   const r = spawnSync(process.execPath, [BIN, ...args], { cwd: fx.project, env, encoding: "utf8" });
   return { code: r.status, out: r.stdout, err: r.stderr };
 }
@@ -309,6 +311,69 @@ test("--help prints usage and exits 0; an unknown mode prints usage and exits 1"
   assert.deepEqual(fx.calls(), []);
 });
 
+// OpenCode
+
+const CORE_SKILLS = readdirSync(join(ROOT, "skills")).filter((n) => existsSync(join(ROOT, "skills", n, "SKILL.md"))).sort();
+
+function opencodeFiles(config, stackIds = []) {
+  return [
+    ...CORE_SKILLS.map((n) => join(config, "skills", n) + "/"),
+    ...stackIds.map((id) => join(config, "skills", `ai-trust-${id}`) + "/"),
+    join(config, "plugins", "ai-trust.js"),
+    join(config, "plugins", "ai-trust", "guard_one_way_doors.py"),
+  ];
+}
+
+test("detect finds a stack from OpenCode's skill folders", () => {
+  const [stack] = STACKS;
+  const fx = fixture({ hosts: ["opencode"] });
+  skill(join(fx.home, ".config", "opencode", "skills"), stack.skills[0]);
+  skill(join(fx.project, ".opencode", "skills"), stack.skills[1]);
+  const r = run(fx, ["detect", "--json"]);
+  assert.equal(r.code, 0, r.err);
+  const out = JSON.parse(r.out);
+  assert.deepEqual(out.hosts, [{ id: "opencode", path: join(fx.bin, "opencode") }]);
+  assert.deepEqual(out.stacks.map((s) => s.id), [stack.id]);
+});
+
+test("install on OpenCode copies the skills, the plugin and the guard into its config folder and runs nothing", () => {
+  const fx = fixture({ hosts: ["opencode"] });
+  const config = join(fx.home, ".config", "opencode");
+  const r = run(fx, ["--no-stacks"]);
+  assert.equal(r.code, 0, r.err);
+  assert.deepEqual(fx.calls(), []);
+  for (const path of opencodeFiles(config)) assert.ok(existsSync(path), path);
+  for (const name of CORE_SKILLS) {
+    assert.equal(readFileSync(join(config, "skills", name, "SKILL.md"), "utf8"), readFileSync(join(ROOT, "skills", name, "SKILL.md"), "utf8"));
+  }
+  assert.equal(readFileSync(join(config, "plugins", "ai-trust.js"), "utf8"), readFileSync(join(ROOT, "opencode", "ai-trust.js"), "utf8"));
+  assert.equal(
+    readFileSync(join(config, "plugins", "ai-trust", "guard_one_way_doors.py"), "utf8"),
+    readFileSync(join(ROOT, "hooks", "guard_one_way_doors.py"), "utf8"),
+  );
+  assert.match(r.out, /opencode: installed/);
+  assert.match(r.out, /ask door denies on OpenCode/);
+});
+
+test("install on OpenCode adds each add-on's skill and follows XDG_CONFIG_HOME", () => {
+  const [stack] = STACKS;
+  const fx = fixture({ hosts: ["opencode"] });
+  const xdg = tempDir("xdg");
+  const r = run(fx, ["--no-stacks", "--stack", stack.id], { XDG_CONFIG_HOME: xdg });
+  assert.equal(r.code, 0, r.err);
+  for (const path of opencodeFiles(join(xdg, "opencode"), [stack.id])) assert.ok(existsSync(path), path);
+  assert.ok(!existsSync(join(fx.home, ".config", "opencode")));
+});
+
+test("install --dry-run --json lists OpenCode's files and writes none", () => {
+  const fx = fixture({ hosts: ["opencode"] });
+  const config = join(fx.home, ".config", "opencode");
+  const r = run(fx, ["--no-stacks", "--dry-run", "--json"]);
+  assert.equal(r.code, 0, r.err);
+  assert.deepEqual(JSON.parse(r.out).plan, [{ host: "opencode", commands: [], files: opencodeFiles(config) }]);
+  assert.ok(!existsSync(config));
+});
+
 test("package.json runs the installer through npx and ships what later modes copy", () => {
   const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
   assert.equal(pkg.name, "ai-trust");
@@ -319,7 +384,7 @@ test("package.json runs the installer through npx and ships what later modes cop
   assert.equal(pkg.scripts.test, "node --test");
   assert.equal(pkg.dependencies, undefined);
   assert.equal(pkg.devDependencies, undefined);
-  for (const dir of ["cli", "skills", "hooks", "stacks", ".claude-plugin"]) {
+  for (const dir of ["cli", "skills", "hooks", "opencode", "stacks", ".claude-plugin"]) {
     assert.ok(pkg.files.includes(dir), `files lacks ${dir}`);
     assert.ok(existsSync(join(ROOT, dir)), `${dir} missing`);
   }
