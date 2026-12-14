@@ -16,6 +16,15 @@ Written for Claude Code. The skills also work in Codex, Copilot CLI, Gemini CLI 
 
 The skills stay out of the way while you plan and only kick in once work changes what ships. [docs/concepts.md](docs/concepts.md) defines the terms.
 
+## Where it fits
+
+A session with an agent, an automated run and a correction all lead into the same steps, and the guard covers each of them. A correction becomes a lint rule, test or hook, which then runs in every build. ai-trust stops at the pull request, and a person resolves it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/workflow-dark.svg">
+  <img alt="Three flows join into one. Session with agent: plan, define proof. Automated agent: ticket or trigger, define proof. Feedback: correction or review comment, make it a check. All three lead into build, use as a user, fresh check and open PR, framed by the one-way-doors guard. A dashed arrow leads to resolve PR, done by a person." src="assets/workflow-light.svg" width="100%">
+</picture>
+
 ## Install
 
 ```bash
