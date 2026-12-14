@@ -103,13 +103,14 @@ def build(theme):
     css, body, sparks = [], [], []
     n = 0
 
-    def wire(d, length, phase, arrow=True, dashed=False):
+    def wire(d, length, phase, arrow=True, dashed=False, window=None, linear=False):
         nonlocal n
         extra = ' stroke-dasharray="4 4"' if dashed else ""
         end = ' marker-end="url(#a)"' if arrow else ""
         body.append(f'<path d="{d}" fill="none" stroke="{t["wire"]}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"{extra}{end}/>')
-        css.append(spark_keyframes(f"k{n}", length, *PHASES[phase]))
-        sparks.append(f'<path class="spark" style="animation-name: k{n}" d="{d}"/>')
+        css.append(spark_keyframes(f"k{n}", length, *(window or PHASES[phase])))
+        timing = "; animation-timing-function: linear" if linear else ""
+        sparks.append(f'<path class="spark" style="animation-name: k{n}{timing}" d="{d}"/>')
         n += 1
 
     def flash(at):
@@ -128,8 +129,13 @@ def build(theme):
         body += box(140, top, t1, s1, t, "plain")
         body += box(326, top, t2, s2, t, "skill", flash=flash(PHASES[0][1]))
         wire(f"M290 {y} L323 {y}", 33, 0)
+        # The joining sparks move at one speed and meet where the lanes join, so the middle one,
+        # with the shortest path, sets off last.
         d, length = join_path(y)
-        wire(d, length, 1, arrow=(y == 160))
+        start, end = PHASES[1]
+        longest = join_path(50)[1]
+        window = (end - (end - start) * length / longest, end)
+        wire(d, length, 1, arrow=(y == 160), window=window, linear=True)
 
     for i, (x, title, skill) in enumerate(MAIN):
         body += box(x, 130, title, skill, t, "skill" if skill else "plain", flash=flash(PHASES[i + 1][1]))
