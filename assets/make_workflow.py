@@ -121,10 +121,12 @@ def build(theme):
         else:
             nodes.append(f'<text x="{tx}" y="{top + 35}" class="{title_cls}" font-size="14" font-weight="600"{anchor}>{title}</text>')
 
-    def wire(d, length, phase, arrow=False, dashed=False):
+    def wire(d, length, phase, arrow=False, dashed=False, faded=False):
         extra = ' stroke-dasharray="4 4"' if dashed else ""
-        end = ' marker-end="url(#arrow)"' if arrow else ""
-        wires.append(f'<path class="wire" d="{d}"{extra}{end}/>')
+        marker = "arrow-faded" if faded else "arrow"
+        end = f' marker-end="url(#{marker})"' if arrow else ""
+        cls = "wire faded" if faded else "wire"
+        wires.append(f'<path class="{cls}" d="{d}"{extra}{end}/>')
         k = name()
         css.append(spark_keyframes(k, length, *PHASES[phase]))
         sparks.append(f'<path class="spark" style="animation-name: {k}" d="{d}"/>')
@@ -150,7 +152,7 @@ def build(theme):
         if i < len(MAIN) - 1:
             wire(f"M{x + BW} {MID} L{x + BW + GAP} {MID}", GAP, i + 2)
     x0 = MAIN_XS[-1] + BW
-    wire(f"M{x0} {MID} L{RESOLVE_X - 3} {MID}", RESOLVE_X - 3 - x0, 5, arrow=True, dashed=True)
+    wire(f"M{x0} {MID} L{RESOLVE_X - 3} {MID}", RESOLVE_X - 3 - x0, 5, arrow=True, dashed=True, faded=True)
     node(RESOLVE_X, MID, "Resolve PR", person=True, flash_at=PHASES[5][1])
 
     style = f"""
@@ -160,6 +162,7 @@ def build(theme):
     .mfg {{ fill: {t["muted"]}; }}
     .pri {{ fill: {t["pri"]}; }}
     .wire {{ fill: none; stroke: {t["pri"]}; stroke-width: 1.4; stroke-linecap: round; opacity: {t["wire_opacity"]}; }}
+    .faded {{ stroke: {t["muted"]}; opacity: .45; }}
     .spark {{ fill: none; stroke: {t["pri"]}; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: {SPARK} 4000; stroke-dashoffset: {SPARK + 3}; animation: {CYCLE}s ease-in-out infinite; }}
     .flash {{ opacity: 0; animation: {CYCLE}s ease-out infinite; }}
     .guard {{ stroke-dasharray: 6 4; animation: march 4s linear infinite; }}
@@ -182,6 +185,7 @@ def build(theme):
         "  <defs>",
         f'    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="{t["dot"]}" opacity=".8"/></pattern>',
         f'    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="{t["pri"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>',
+        f'    <marker id="arrow-faded" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="{t["muted"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>',
         "  </defs>",
         f'  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="16" fill="{t["card"]}" stroke="{t["line"]}"/>',
         f'  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="16" fill="url(#dots)"/>',

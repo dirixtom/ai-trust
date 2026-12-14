@@ -8,6 +8,7 @@
     .mfg { fill: #4b525d; }
     .pri { fill: #5537eb; }
     .wire { fill: none; stroke: #5537eb; stroke-width: 1.4; stroke-linecap: round; opacity: .5; }
+    .faded { stroke: #4b525d; opacity: .45; }
     .spark { fill: none; stroke: #5537eb; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 6 4000; stroke-dashoffset: 9; animation: 8.0s ease-in-out infinite; }
     .flash { opacity: 0; animation: 8.0s ease-out infinite; }
     .guard { stroke-dasharray: 6 4; animation: march 4s linear infinite; }
@@ -43,6 +44,7 @@
   <defs>
     <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d4d8de" opacity=".8"/></pattern>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#5537eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arrow-faded" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#4b525d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
   </defs>
   <rect x="0.5" y="0.5" width="1799" height="355" rx="16" fill="#f6f8fa" stroke="#d4d8de"/>
   <rect x="0.5" y="0.5" width="1799" height="355" rx="16" fill="url(#dots)"/>
@@ -59,7 +61,7 @@
   <path class="wire" d="M828 160 L868 160"/>
   <path class="wire" d="M1040 160 L1080 160"/>
   <path class="wire" d="M1252 160 L1292 160"/>
-  <path class="wire" d="M1464 160 L1561 160" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <path class="wire faded" d="M1464 160 L1561 160" stroke-dasharray="4 4" marker-end="url(#arrow-faded)"/>
   <path class="spark" style="animation-name: k2" d="M348 50 L388 50"/>
   <path class="spark" style="animation-name: k3" d="M560 50 C 604 50, 585 160, 629 160 L653 160"/>
   <path class="spark" style="animation-name: k5" d="M348 160 L388 160"/>
