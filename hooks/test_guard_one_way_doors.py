@@ -26,6 +26,8 @@ HOST_FIELDS = {
     "codex": {"session_id": "s", "turn_id": "turn-1", "model": "m", "transcript_path": None,
               "permission_mode": "default", "tool_use_id": "u"},
     "copilot": {"session_id": "s", "timestamp": "2026-12-10T10:00:00Z"},
+    # What the OpenCode plugin, opencode/ai-trust.js, sends.
+    "opencode": {"session_id": "s", "host": "opencode"},
 }
 
 
@@ -46,13 +48,13 @@ class GuardTest(unittest.TestCase):
         with open(path, "w") as f:
             f.write(content if isinstance(content, str) else json.dumps(content))
 
-    def call(self, tool, tool_input, host="claude", cwd=None, project_env=True):
+    def call(self, tool, tool_input, host="claude", cwd=None, project_env=True, extra=None):
         env = dict(os.environ, HOME=self.home)
         env.pop("CLAUDE_PROJECT_DIR", None)
         if project_env:
             env["CLAUDE_PROJECT_DIR"] = self.project
         event = dict(HOST_FIELDS[host], hook_event_name="PreToolUse", tool_name=tool,
-                     tool_input=tool_input, cwd=cwd or self.project)
+                     tool_input=tool_input, cwd=cwd or self.project, **(extra or {}))
         return subprocess.run([sys.executable, HOOK], input=json.dumps(event),
                               capture_output=True, text=True, env=env)
 
@@ -116,6 +118,28 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(decision, "deny")
         self.assertIn("Apply infrastructure", reason)
         self.assertIn("tell the user the exact step", reason)
+
+    def test_ask_becomes_deny_on_opencode_which_cannot_ask(self):
+        self.register(DOORS)
+        decision, reason = self.run_hook("Bash", {"command": "tofu apply"}, host="opencode")
+        self.assertEqual(decision, "deny")
+        self.assertIn("Apply infrastructure", reason)
+        self.assertIn("tell the user the exact step", reason)
+
+    def test_a_door_matches_any_of_the_tool_names_sent(self):
+        # OpenCode names an MCP tool <server>_<tool>; the plugin also sends each mcp__ split.
+        self.register(DOORS)
+        names = ["abc_outlook_send_mail", "mcp__abc__outlook_send_mail", "mcp__abc_outlook__send_mail"]
+        decision, reason = self.run_hook("abc_outlook_send_mail", {"to": "x"}, host="opencode",
+                                         extra={"tool_names": names})
+        self.assertEqual(decision, "deny")
+        self.assertIn("Send email", reason)
+
+    def test_tool_names_still_need_a_whole_name_match(self):
+        self.register(DOORS)
+        names = ["abc_outlook_send_mail_draft", "mcp__abc__outlook_send_mail_draft"]
+        self.assertEqual(self.run_hook("abc_outlook_send_mail_draft", {}, host="opencode",
+                                       extra={"tool_names": names}), (None, ""))
 
     def test_malformed_input_does_not_crash_the_hook(self):
         # A crash denies on Copilot and errors on Claude Code: odd input must pass quietly.

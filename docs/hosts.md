@@ -1,12 +1,13 @@
 # Hosts
 
-One plugin manifest, `.claude-plugin/plugin.json`, and one hook file, `hooks/hooks.json`, serve Claude Code, Codex and Copilot CLI. Gemini CLI and the Claude apps take the skills alone. The [installer](installer.md) runs the commands below for every host it finds.
+One plugin manifest, `.claude-plugin/plugin.json`, and one hook file, `hooks/hooks.json`, serve Claude Code, Codex and Copilot CLI. OpenCode runs the same guard through a small plugin, `opencode/ai-trust.js`. Gemini CLI and the Claude apps take the skills alone. The [installer](installer.md) runs the commands below for every host it finds.
 
 | Host | Skills | Guard | `ask` door | Install |
 |---|---|---|---|---|
 | Claude Code | yes | yes | Asks you | Plugin |
 | Codex | yes | After you trust it in `/hooks` | Denies | Plugin |
 | Copilot CLI | yes | yes | Asks you; denies in autopilot and the cloud agent | Plugin |
+| OpenCode | yes | yes | Denies | Files copied by the installer |
 | Gemini CLI | yes | no | | Skills folder |
 | Claude apps | yes | no | | One ZIP per skill |
 
@@ -49,6 +50,19 @@ copilot plugin install ai-trust@ai-trust
 - Copilot CLI also runs hooks from a repository's `.claude/settings.json`, which is how a [bootstrapped repository](installer.md#repo) reaches it.
 - A hook that crashes or exits non-zero denies the call; one that times out lets it through.
 
+## OpenCode
+
+```bash
+npx github:dirixtom/ai-trust --host opencode
+```
+
+- OpenCode has no plugin marketplace, so the installer copies the five skills, each add-on's skill, the plugin and the guard into `~/.config/opencode`. Run it again to update.
+- The plugin, `plugins/ai-trust.js`, runs the guard in `tool.execute.before`, before every tool call, and fails the call with the guard's reason when it denies. The agent reads that reason as the tool's result.
+- No OpenCode hook can ask you, so the guard turns an `ask` door into a deny and tells the agent to hand the step to you.
+- OpenCode names built-in tools in lower case and an MCP tool `<server>_<tool>`. The plugin sends the guard Claude Code's names, `Bash` for `bash`, and every `mcp__<server>__<tool>` reading of an MCP tool, so the same register works.
+- The plugin looks for the guard beside itself, then in `.agents/hooks/` from the session's folder up, which is where a [bootstrapped repository](installer.md#repo) keeps it. With no guard, or no `python3`, every tool passes.
+- Checked with OpenCode 1.19.6.
+
 ## Gemini CLI
 
 ```bash
@@ -74,4 +88,4 @@ npx github:dirixtom/ai-trust claude-apps
 
 ## One repository, no plugins
 
-`npx github:dirixtom/ai-trust repo` copies the skills and the guard into a repository and wires the guard into `.claude/settings.json` for Claude Code and Copilot CLI and `.codex/hooks.json` for Codex. Codex still asks you to trust the project hook in `/hooks`. Files written: [installer](installer.md#repo).
+`npx github:dirixtom/ai-trust repo` copies the skills and the guard into a repository and wires the guard into `.claude/settings.json` for Claude Code and Copilot CLI, `.codex/hooks.json` for Codex and `.opencode/plugins/ai-trust.js` for OpenCode. Codex still asks you to trust the project hook in `/hooks`. Files written: [installer](installer.md#repo).

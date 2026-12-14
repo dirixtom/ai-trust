@@ -2,6 +2,14 @@
 
 All notable changes to ai-trust are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-14
+
+### Added
+
+- OpenCode support. The installer finds `opencode` on PATH and copies the skills, each add-on's skill, the guard plugin `opencode/ai-trust.js` and the guard into `~/.config/opencode`. `repo` mode also writes `.opencode/plugins/ai-trust.js`. The plugin runs the guard before every tool call, sends built-in tools under Claude Code's names and MCP tools as every `mcp__<server>__<tool>` reading, and fails a denied call with the guard's reason. An `ask` door denies, since OpenCode cannot ask.
+- The guard matches a door against any name in an event's `tool_names`, and treats `"host": "opencode"` like Codex.
+- Spec map for OpenCode support in `docs/specs/opencode.md`.
+
 ## [1.0.1] - 2026-12-14
 
 ### Added
@@ -23,5 +31,6 @@ All notable changes to ai-trust are recorded here. The format follows [Keep a Ch
 - Repo lint: skill frontmatter, description length, em-dashes and outside stack names.
 - Docs for concepts, one-way doors, hosts, stacks, the installer and evals, and the MIT license.
 
+[1.1.0]: https://github.com/dirixtom/ai-trust/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/dirixtom/ai-trust/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/dirixtom/ai-trust/releases/tag/v1.0.0

@@ -14,7 +14,7 @@ const REPO = "dirixtom/ai-trust";
 const GIT_URL = `https://github.com/${REPO}.git`;
 const MARKETPLACE = "ai-trust";
 const CORE = "ai-trust";
-const HOST_IDS = ["claude", "codex", "copilot", "gemini"];
+const HOST_IDS = ["claude", "codex", "copilot", "gemini", "opencode"];
 const MAX_DEPTH = 7;
 const MAX_DIRS = 20000;
 const SKIP_DIRS = new Set(["node_modules", ".git"]);
@@ -37,7 +37,8 @@ Options:
   --stack <id>     Add this stack's add-on even if not detected, repeatable: ${STACK_IDS.join(", ")}
   --no-stacks      Skip stack detection, install the core and any --stack add-ons only
   --json           Machine-readable output
-  --home <dir>     Home folder to search for stacks (default: AI_TRUST_HOME or your home)
+  --home <dir>     Home folder to search for stacks and to install OpenCode under
+                   (default: AI_TRUST_HOME or your home)
   -h, --help       Print this help
 `;
 
@@ -137,6 +138,11 @@ function skillNames(roots) {
   return names;
 }
 
+// OpenCode's global config folder, which holds its skills and plugins.
+function opencodeConfig(home) {
+  return process.env.XDG_CONFIG_HOME ? join(process.env.XDG_CONFIG_HOME, "opencode") : join(home, ".config", "opencode");
+}
+
 function skillRoots(home, project) {
   return [
     join(home, ".claude", "skills"),
@@ -145,8 +151,10 @@ function skillRoots(home, project) {
     join(home, ".codex", "skills"),
     join(home, ".copilot"),
     join(home, ".gemini"),
+    join(opencodeConfig(home), "skills"),
     join(project, ".claude", "skills"),
     join(project, ".agents", "skills"),
+    join(project, ".opencode", "skills"),
   ];
 }
 
@@ -196,7 +204,24 @@ function hostCommands(host, stackIds) {
 const HOST_NOTES = {
   codex: "Codex runs plugin hooks only once you trust them: open /hooks in Codex and trust ai-trust's hook.",
   gemini: "Gemini gets the skills only, no hook.",
+  opencode: "OpenCode has no plugin marketplace, so these files are copied. Run the installer again to update them. An ask door denies on OpenCode.",
 };
+
+const OPENCODE_PLUGIN = "ai-trust.js";
+
+// The files OpenCode gets: each skill folder, the guard plugin and the guard beside it.
+function opencodeFiles(home, stackIds) {
+  const config = opencodeConfig(home);
+  const files = appSkills(stackIds).map(({ name, dir }) => ({
+    path: join(config, "skills", name) + "/",
+    write: () => copyDir(dir, join(config, "skills", name)),
+  }));
+  const plugin = join(config, "plugins", OPENCODE_PLUGIN);
+  const guard = join(config, "plugins", "ai-trust", GUARD);
+  files.push({ path: plugin, write: () => writeText(plugin, readFileSync(join(ROOT, "opencode", OPENCODE_PLUGIN))) });
+  files.push({ path: guard, write: () => writeText(guard, readFileSync(join(ROOT, "hooks", GUARD))) });
+  return files;
+}
 
 function runCommand(path, argv, json) {
   const { file, args, shell } = spawnSpec(path, argv.slice(1));
@@ -233,7 +258,11 @@ function install(opts, { home, project }) {
   const hosts = all.filter((h) => h.path);
   const stacks = selectStacks(opts, home, project);
   const stackIds = stacks.map((s) => s.id);
-  const plan = hosts.map((h) => ({ host: h.id, path: h.path, commands: hostCommands(h.id, stackIds) }));
+  const plan = hosts.map((h) =>
+    h.id === "opencode"
+      ? { host: h.id, path: h.path, commands: [], files: opencodeFiles(home, stackIds) }
+      : { host: h.id, path: h.path, commands: hostCommands(h.id, stackIds) },
+  );
 
   for (const h of missing) console.error(`${h.id}: not found on PATH`);
   if (!hosts.length && !missing.length) {
@@ -256,13 +285,23 @@ function install(opts, { home, project }) {
         console.error(`${step.host}: command failed: ${argv.join(" ")}`);
       }
     }
+    for (const file of step.files || []) {
+      out(`+ ${file.path}`);
+      if (opts.dryRun || !ok) continue;
+      try {
+        file.write();
+      } catch (err) {
+        ok = false;
+        console.error(`${step.host}: could not write ${file.path} (${err.message})`);
+      }
+    }
     if (HOST_NOTES[step.host]) out(HOST_NOTES[step.host]);
     if (!ok) failed.push(step.host);
     results.push({ host: step.host, ok });
   }
 
   if (opts.json) {
-    const shown = plan.map(({ host, commands }) => ({ host, commands }));
+    const shown = plan.map(({ host, commands, files }) => (files ? { host, commands, files: files.map((f) => f.path) } : { host, commands }));
     const body = { hosts: hosts.map(({ id, path }) => ({ id, path })), stacks, plan: shown };
     if (!opts.dryRun) body.results = results;
     console.log(JSON.stringify(body, null, 2));
@@ -331,6 +370,7 @@ const REPO_HOOK_COMMAND =
   `while [ ! -f "$d/$g" ]; do p=$(dirname "$d"); [ "$p" != "$d" ] || break; d=$p; done; ` +
   `[ ! -f "$d/$g" ] || exec python3 "$d/$g"`;
 const SKILL_TARGETS = [".claude/skills", ".agents/skills"];
+const OPENCODE_REPO_PLUGIN = `.opencode/plugins/${OPENCODE_PLUGIN}`;
 // Claude Code's project settings, also read by Copilot CLI, and Codex's project hooks file.
 const HOOK_FILES = [".claude/settings.json", ".codex/hooks.json"];
 const REGISTERS = [".claude/one-way-doors.json", ".agents/one-way-doors.json"];
@@ -421,6 +461,8 @@ function repoPlan(dir, stacks) {
     }
   }
   plan.push({ path: GUARD_PATH, write: () => writeText(at(GUARD_PATH), readFileSync(join(ROOT, "hooks", GUARD))) });
+  // OpenCode reads the skills above and finds the guard from this plugin.
+  plan.push({ path: OPENCODE_REPO_PLUGIN, write: () => writeText(at(OPENCODE_REPO_PLUGIN), readFileSync(join(ROOT, "opencode", OPENCODE_PLUGIN))) });
 
   for (const file of HOOK_FILES) {
     let data = {};

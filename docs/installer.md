@@ -20,7 +20,7 @@ pnpm dlx github:dirixtom/ai-trust [mode] [options]
 
 ### install
 
-The installer looks for `claude`, `codex`, `copilot` and `gemini` on your PATH. For each host it finds, it prints each command and then runs it:
+The installer looks for `claude`, `codex`, `copilot`, `gemini` and `opencode` on your PATH. For each host it finds, it prints each command and then runs it:
 
 | Host | Commands |
 |---|---|
@@ -28,8 +28,9 @@ The installer looks for `claude`, `codex`, `copilot` and `gemini` on your PATH. 
 | Codex | `codex plugin marketplace add dirixtom/ai-trust`, then `codex plugin add <plugin>@ai-trust` |
 | Copilot CLI | `copilot plugin marketplace add dirixtom/ai-trust`, then `copilot plugin install <plugin>@ai-trust` |
 | Gemini CLI | `gemini skills install https://github.com/dirixtom/ai-trust.git --path skills`, and `--path stacks/<id>/skills` per add-on |
+| OpenCode | No command: copies the core and add-on skills to `~/.config/opencode/skills/`, the plugin to `~/.config/opencode/plugins/ai-trust.js` and the guard to `~/.config/opencode/plugins/ai-trust/guard_one_way_doors.py`. `XDG_CONFIG_HOME` moves `~/.config`, and `--home` moves `~` |
 
-A failing command is reported and the remaining hosts still run. After Codex it reminds you to trust the hook in `/hooks`; after Gemini, that Gemini gets skills only.
+A failing command is reported and the remaining hosts still run. After Codex it reminds you to trust the hook in `/hooks`; after Gemini, that Gemini gets skills only; after OpenCode, that its files are copies to update by running the installer again.
 
 ### detect
 
@@ -45,6 +46,7 @@ For a team that wants ai-trust in one repository, without asking everyone to ins
 | `.agents/hooks/guard_one_way_doors.py` | The guard |
 | `.claude/settings.json` | One `PreToolUse` entry for the guard, read by Claude Code and Copilot CLI |
 | `.codex/hooks.json` | The same entry for Codex |
+| `.opencode/plugins/ai-trust.js` | The OpenCode plugin, which finds the guard in `.agents/hooks/`. OpenCode reads the skills from `.claude/skills/` and `.agents/skills/` |
 | `.claude/one-way-doors.json` | A [starter register](one-way-doors.md#starter-registers), only when neither `.claude/` nor `.agents/` holds a register. When one does, it prints the path of each included add-on's `doors.example.json`, copied beside its skill, for you to merge |
 
 The installer merges existing settings files and keeps every key and hook already there. A second run adds no duplicate entry, and updates an entry an earlier version wrote. The hook entry walks up from `CLAUDE_PROJECT_DIR`, or from the working folder when the host does not set it, to the nearest folder holding `.agents/hooks/guard_one_way_doors.py`. So it works from a subfolder on every host, including a Claude Code session started in one. It needs no git, and lets every tool through when no guard is found. The installer works out every file before it writes any, so a settings file that is not valid JSON, or whose `hooks` has an unexpected shape, stops the run with nothing written. Add-ons come from detection in your home folder and the repository, plus `--stack`. Commit the result, and Codex users trust the project hook in `/hooks`.
