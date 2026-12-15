@@ -39,6 +39,5 @@ The same holds for a pull request, plus:
 | `opencode/`, `pi/` | The OpenCode plugin and Pi extension that run the guard |
 | `.claude-plugin/`, `.cursor-plugin/`, `plugin.json` | Manifests for Claude Code, Cursor and Antigravity |
 | `test/` | Node tests |
-| `evals/` | Eval cases, see [docs/evals.md](docs/evals.md) |
 | `docs/` | User docs and spec maps |
 | `assets/` | Icon and diagrams, drawn by `make_workflow.py` |
