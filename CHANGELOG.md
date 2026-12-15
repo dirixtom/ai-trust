@@ -2,6 +2,12 @@
 
 All notable changes to ai-trust are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-15
+
+### Added
+
+- `code-not-comments` skill with `check_comments.py`, a standard-library check that fails on every comment a change adds, staged or since a base ref, and says which comments go and why. Links, license headers and tooling directives pass, and `--allow` adds a repository's own. It sits on the Build step of the workflow diagram, and `docs/concepts.md` gains Rule 6.
+
 ## [1.3.4] - 2026-12-15
 
 ### Removed

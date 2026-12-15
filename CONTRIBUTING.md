@@ -32,7 +32,7 @@ The same holds for a pull request, plus:
 
 | Path | Holds |
 |---|---|
-| `skills/` | The five core skills |
+| `skills/` | The six core skills |
 | `hooks/` | The guard, `hooks.json` and their tests |
 | `stacks/<id>/` | One add-on per stack, listed in `stacks/stacks.json` |
 | `cli/` | The installer |

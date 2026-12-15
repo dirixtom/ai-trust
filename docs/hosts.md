@@ -23,7 +23,7 @@ claude plugin marketplace add dirixtom/ai-trust
 claude plugin install ai-trust@ai-trust
 ```
 
-- Installs the five skills and the guard. Add-ons install the same way as `ai-trust-<id>@ai-trust`.
+- Installs the six skills and the guard. Add-ons install the same way as `ai-trust-<id>@ai-trust`.
 - The hook finds the guard through `CLAUDE_PLUGIN_ROOT`. The guard reads the registers from the working folder up to the repository root, and from `CLAUDE_PROJECT_DIR` up to its repository root, so a session started in a subfolder still gets the root's doors.
 - `ask` shows you Claude Code's approval prompt.
 - `claude plugin validate .` checks the manifest, skills and hook.
@@ -59,7 +59,7 @@ copilot plugin install ai-trust@ai-trust
 npx github:dirixtom/ai-trust --host opencode
 ```
 
-- OpenCode has no plugin marketplace, so the installer copies the five skills, each add-on's skill, the plugin and the guard into `~/.config/opencode`. Run it again to update.
+- OpenCode has no plugin marketplace, so the installer copies the six skills, each add-on's skill, the plugin and the guard into `~/.config/opencode`. Run it again to update.
 - The plugin, `plugins/ai-trust.js`, runs the guard in `tool.execute.before`, before every tool call, and fails the call with the guard's reason when it denies. The agent reads that reason as the tool's result.
 - No OpenCode hook can ask you, so the guard turns an `ask` door into a deny and tells the agent to hand the step to you.
 - OpenCode names built-in tools in lower case and an MCP tool `<server>_<tool>`. The plugin sends the guard Claude Code's names, `Bash` for `bash`, and every `mcp__<server>__<tool>` reading of an MCP tool, so the same register works.
@@ -72,7 +72,7 @@ npx github:dirixtom/ai-trust --host opencode
 npx github:dirixtom/ai-trust --host cursor
 ```
 
-- Cursor installs plugins from its marketplace, not from a GitHub URL, so the installer copies `.cursor-plugin/plugin.json`, the five skills and each add-on's skill into `~/.cursor/plugins/local/ai-trust/`. Restart Cursor to load it, and run the installer again to update.
+- Cursor installs plugins from its marketplace, not from a GitHub URL, so the installer copies `.cursor-plugin/plugin.json`, the six skills and each add-on's skill into `~/.cursor/plugins/local/ai-trust/`. Restart Cursor to load it, and run the installer again to update.
 - The installer finds Cursor through `cursor-agent` or `cursor` on PATH.
 - The plugin carries no hook. Cursor also runs the hooks in a repository's `.claude/settings.json`, which is how a [bootstrapped repository](installer.md#repo) reaches it.
 
@@ -82,7 +82,7 @@ npx github:dirixtom/ai-trust --host cursor
 pi install git:github.com/dirixtom/ai-trust
 ```
 
-- The repository is a Pi package: the `pi` key in `package.json` names the extension, `pi/ai-trust.js`, and the five skills. `pi update` updates it, and `-l` installs it for one project.
+- The repository is a Pi package: the `pi` key in `package.json` names the extension, `pi/ai-trust.js`, and the six skills. `pi update` updates it, and `-l` installs it for one project.
 - The installer copies each add-on's skill to `~/.pi/agent/skills/`.
 - The extension runs the guard on every `tool_call` and blocks the call with the guard's reason when it denies.
 - `ask` shows Pi's confirm dialog. In print and JSON mode Pi has no UI, so there an `ask` door blocks.
@@ -95,7 +95,7 @@ pi install git:github.com/dirixtom/ai-trust
 agy plugin install https://github.com/dirixtom/ai-trust
 ```
 
-- Antigravity reads the root `plugin.json` and the five skills. The installer copies each add-on's skill to `~/.gemini/config/skills/`.
+- Antigravity reads the root `plugin.json` and the six skills. The installer copies each add-on's skill to `~/.gemini/config/skills/`.
 - No guard yet: Antigravity's hook format is not settled.
 
 ## Gemini CLI
@@ -105,7 +105,7 @@ gemini skills install https://github.com/dirixtom/ai-trust.git --path skills
 gemini skills install https://github.com/dirixtom/ai-trust.git --path stacks/<id>/skills
 ```
 
-- The first command copies the five skills; the second adds an add-on's skill.
+- The first command copies the six skills; the second adds an add-on's skill.
 - No guard, because hooks on Gemini CLI are out of scope for 1.0. Keep one-way doors out of reach with credentials that cannot take them.
 - Run the commands again to update.
 

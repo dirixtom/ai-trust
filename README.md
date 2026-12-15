@@ -13,6 +13,7 @@ The skills are plain `SKILL.md` folders, so any agent that reads Agent Skills ca
 | `fresh-verifier` | A subagent that did not build the work uses it and tries to break it, on a different model when the host allows |
 | `one-way-doors` | Sets up the register of actions the hook blocks or holds for approval |
 | `correction-to-check` | Turns a repeated correction into a lint rule, test or hook, seen failing first |
+| `code-not-comments` | Installs a check that fails on every comment a change adds, with a message that says which go and why |
 
 The skills stay out of the way while you plan and only kick in once work changes what ships. [docs/concepts.md](docs/concepts.md) defines the terms.
 
@@ -22,7 +23,7 @@ A session with an agent, an automated run and a correction all lead into the sam
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/workflow-dark.svg">
-  <img alt="Three flows join into one. Session with agent: plan, define proof. Automated agent: ticket or trigger, define proof. Feedback: correction or review comment, make it a check. All three lead into build, use as a user, fresh check and open PR, framed by the one-way-doors guard. A dashed arrow leads to resolve PR, done by a person." src="assets/workflow-light.svg" width="100%">
+  <img alt="Three flows join into one. Session with agent: plan, define proof. Automated agent: ticket or trigger, define proof. Feedback: correction or review comment, make it a check. All three lead into build without comments, use as a user, fresh check and open PR, framed by the one-way-doors guard. A dashed arrow leads to resolve PR, done by a person." src="assets/workflow-light.svg" width="100%">
 </picture>
 
 ## Install

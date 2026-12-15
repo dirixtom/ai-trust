@@ -1,6 +1,6 @@
 # Spec map: OpenCode support
 
-OpenCode gets the five skills and the one-way-doors guard, installed by the installer like the other hosts. Each line below names what is built, where, and the proof that it works.
+OpenCode gets the six skills and the one-way-doors guard, installed by the installer like the other hosts. Each line below names what is built, where, and the proof that it works.
 
 ## What OpenCode offers
 

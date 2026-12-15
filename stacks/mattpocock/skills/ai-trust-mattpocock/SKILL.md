@@ -3,7 +3,7 @@ name: ai-trust-mattpocock
 description: Where ai-trust meets Matt Pocock's skills. Use with wayfinder, to-tickets, implement, implement-spec, code-review or retro, to place proof, the verifier, doors and checks in their steps.
 ---
 
-This adds to the ai-trust core skills (proof-of-done, feature-map, fresh-verifier, one-way-doors, correction-to-check) for Matt Pocock's skills. It narrows where and when the core skills apply and where their output goes, never what they require.
+This adds to the ai-trust core skills (proof-of-done, feature-map, fresh-verifier, one-way-doors, correction-to-check, code-not-comments) for Matt Pocock's skills. It narrows where and when the core skills apply and where their output goes, never what they require.
 
 ## Planning
 

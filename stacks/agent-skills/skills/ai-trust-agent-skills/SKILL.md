@@ -3,7 +3,7 @@ name: ai-trust-agent-skills
 description: Where ai-trust meets Addy Osmani's agent-skills. Use with /spec, /plan, /build, /test, /review, /ship or /constraints, to place proof, the verifier, doors and checks in its steps.
 ---
 
-This adds to the ai-trust core skills (proof-of-done, feature-map, fresh-verifier, one-way-doors, correction-to-check) for Addy Osmani's agent-skills. It narrows where and when the core skills apply and where their output goes, never what they require.
+This adds to the ai-trust core skills (proof-of-done, feature-map, fresh-verifier, one-way-doors, correction-to-check, code-not-comments) for Addy Osmani's agent-skills. It narrows where and when the core skills apply and where their output goes, never what they require.
 
 ## Planning
 

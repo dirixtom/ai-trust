@@ -58,6 +58,12 @@ You telling the agent it worked the wrong way, for the second time, or a "never"
 
 A deterministic test of a [correction](#correction): a type, lint rule, test, hook or CI script that fails on the whole class of mistake, with a message that says what to do instead. It counts once you have seen it fail on the reintroduced mistake, and it runs on every change. It replaces the instruction-file line that stated the rule. Skill: `correction-to-check`.
 
+## Rule 6: say it in code, not in a comment
+
+### Comment
+
+Prose in code for the next reader. It goes stale, people skip it, and nothing enforces it. A comment that excuses a workaround teaches the next agent the workaround. A rule against comments would be one more comment, so the rule is a [check](#check): `check_comments.py` fails on every comment a change adds and says which go and why. Links to an outside spec or bug, license headers and tooling directives pass. Skill: `code-not-comments`.
+
 ## Packaging
 
 ### Host
@@ -77,7 +83,7 @@ A plugin `ai-trust-<id>` for one [stack](#stack). It holds one skill that places
 | Stage | What runs |
 |---|---|
 | Planning | Nothing from ai-trust |
-| Changing what ships | `proof-of-done` lists proof first and reports against it. `feature-map` when the app has no map, or a feature changes |
+| Changing what ships | `proof-of-done` lists proof first and reports against it. `feature-map` when the app has no map, or a feature changes. `code-not-comments` when the repository has no comment check |
 | Finishing a unit of shipped work | `fresh-verifier`, once, after review |
 | Any session | The guard, when a register exists. `correction-to-check` on a repeated correction |
 
