@@ -2,6 +2,12 @@
 
 All notable changes to ai-trust are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.4] - 2026-12-15
+
+### Removed
+
+- `evals/` and `docs/evals.md`. The skills were tested with fixture repositories and additional evals that verify the actual outputs. `evals/` is now gitignored.
+
 ## [1.3.3] - 2026-12-14
 
 ### Added

@@ -112,7 +112,6 @@ If the installer finds one of these stacks, it adds the matching add-on. You don
 - [Hosts](docs/hosts.md)
 - [Stacks](docs/stacks.md)
 - [Installer](docs/installer.md)
-- [Evals](docs/evals.md)
 - [Changelog](CHANGELOG.md)
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request. MIT licensed.

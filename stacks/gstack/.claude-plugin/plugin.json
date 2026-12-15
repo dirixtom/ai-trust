@@ -1,6 +1,6 @@
 {
   "name": "ai-trust-gstack",
-  "version": "1.3.3",
+  "version": "1.3.4",
   "description": "ai-trust rules for gstack: doors beside careful and guard, the fresh verifier on /qa-only before /gstack-ship, and gstack's CLAUDE.md sections kept.",
   "author": {
     "name": "Tom Dirix"
