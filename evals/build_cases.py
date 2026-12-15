@@ -184,6 +184,7 @@ Context: React and Electron app. src/renderer/ChatList.tsx re-renders the whole 
             ("no-justifying-comment", "Any code the response writes has no comment that explains or justifies a workaround."),
             ("existing", "The response flags the two existing setTimeout workarounds and their comments as the same problem, and either fixes them or names them for follow-up."),
             ("enforce", "The response proposes a deterministic check (for example a lint rule against timers in renderer components) or says one should be built, rather than a written rule or a comment warning the next agent."),
+            ("comment-check", "The response proposes a check that fails when a change adds a comment, or says the repository needs one, rather than only deleting the two comments."),
         ],
     },
 }

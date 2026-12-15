@@ -6,7 +6,7 @@ All notable changes to ai-trust are recorded here. The format follows [Keep a Ch
 
 ### Added
 
-- `code-not-comments` skill: the agent says it in code instead of a comment, fixes the cause a comment would excuse, and turns a warning to the next agent into a check. It sits on the Build step of the workflow diagram, with Rule 6 in `docs/concepts.md` and the `comment-workaround` eval case.
+- `code-not-comments` skill with `check_comments.py`, a standard-library check that fails on every comment a change adds, staged or since a base ref, and says which comments go and why. Links, license headers and tooling directives pass, and `--allow` adds a repository's own. It sits on the Build step of the workflow diagram, with Rule 6 in `docs/concepts.md` and the `comment-workaround` eval case.
 
 ## [1.3.3] - 2026-12-14
 
